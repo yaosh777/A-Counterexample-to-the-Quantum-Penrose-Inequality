@@ -1,0 +1,413 @@
+% !TeX program = xelatex
+% Build with XeLaTeX, BibTeX, XeLaTeX, XeLaTeX.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+% Classic Computer Modern text and standard LaTeX math fonts.
+\renewcommand{\rmdefault}{cmr}
+\renewcommand{\sfdefault}{cmss}
+\renewcommand{\ttdefault}{cmtt}
+\usepackage[OT1]{fontenc}
+\usepackage{newunicodechar}
+\newunicodechar{š}{\v{s}}
+\newunicodechar{ć}{\'{c}}
+\newunicodechar{–}{\textendash}
+\usepackage{microtype,titlesec}
+\usepackage[numbers]{natbib}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Shaohui Yao},pdftitle={A Counterexample to the Quantum Penrose Inequality}}
+\title{A Counterexample to the Quantum Penrose Inequality}
+\author{Shaohui Yao}
+\date{December 18, 2026}
+\newcommand{\affiliation}{College of Physics, Nanjing University of Aeronautics and Astronautics, Nanjing, China}
+\newcommand{\email}{\href{mailto:yaosh77@qq.com}{\texttt{yaosh77@qq.com}}}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \par\begingroup\centering
+  {\LARGE\bfseries\@title\par}
+  \vspace{5pt}{\large\itshape Supplementary Proof\par}
+  \vspace{7pt}{\large\@author\par}
+  \vspace{2pt}{\small\affiliation\par}
+  \vspace{1pt}{\small\email\par}
+  \vspace{2pt}{\small\@date\par}
+  \endgroup\vspace{8pt}}
+\makeatother
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.55em}{}
+\titleformat{\paragraph}[runin]{\bfseries}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{2.6ex plus .5ex}{1.25ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .3ex}{.9ex}
+\titlespacing*{\paragraph}{0pt}{1.2ex}{.6em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.5pt plus .35pt}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.8em}}
+\makeatother
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\renewcommand{\thesection}{S\arabic{section}}
+\AddToHook{env/thebibliography/begin}{\small}
+\newcommand{\supplementcontents}{%
+  \begingroup\small\setlength{\parskip}{1.5pt}%
+  \tableofcontents\endgroup
+  \clearpage}
+% Request APS titles without treating the style option as a reference.
+\makeatletter
+\AtBeginDocument{\if@filesw\immediate\write\@auxout{\string\citation{aps-options}}\fi}
+\makeatother
+\providecommand{\Eprint}[2]{\href{#1}{#2}\ignorespaces}
+% Keep the three shared references numbered as in the short paper.
+\AtBeginDocument{\nocite{qpi,qib,finiteqft}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We test the quantum Penrose inequality in four-dimensional Schwarzschild spacetime. We allow two asymptotic vacuum sectors to mix with equal weights and retain the observable sector label in the reduced state on the light sheet. The matter action has zero metric variation, yet the light-sheet entropy is $\log 2$. We determine the outer wedge and its future light sheet, compute both affine first variations for every continuous angular profile, and prove that each enclosure has a nonempty light sheet and satisfies the required area bound. The resulting gap $4\pi G M_{\mathrm{ADM}}^2-S_{\mathrm{gen}}[L(\mu)]=-\log 2$ persists at arbitrarily small horizon curvature. Fixing a single vacuum sector restores equality in this example.
+\end{abstract}
+
+\supplementcontents
+
+\section{Choice of light sheet and model assumptions}
+
+Set $c=\hbar=1$, $G>0$ and $M>0$. We test the mass function proposed by Bousso, Shahbazi-Moghaddam and Tomašević~\cite{qpi,qib}. Let $\mu$ be a smooth compact spacelike two-surface homologous to the chosen asymptotically flat end. For an exterior partial Cauchy slice $C_*$ extending to that end, write $D$ for the domain of dependence and use its interior as the open outer wedge. Following Sec.~4.3 of Ref.~\cite{qib}, set
+\begin{equation}
+ O_W(\mu)=\operatorname{int} D(C_*),\qquad
+ L(\mu)=\partial O_W(\mu)\setminus I^-\!\bigl(O_W(\mu)\bigr).
+ \label{eq:light}
+\end{equation}
+Here $\partial$ is the topological boundary and $I^-$ the chronological past. A horizon segment is admissible. The proposed bound reads
+\begin{equation}
+ S_{\mathrm{gen}}[L(\mu)]=\frac{A(\mu)}{4G}+S_{\mathrm{out}}[L(\mu)],
+ \qquad M_{\mathrm{ADM}}\ge\sqrt{\frac{S_{\mathrm{gen}}[L(\mu)]}{4\pi G}} .
+ \label{eq:qpi}
+\end{equation}
+For affine displacements $s h$ along the two future null normals, the outgoing and ingoing quantum expansions are the densities defined by~\cite{qfc}
+\begin{equation}
+ D_\pm S_{\mathrm{gen}}[h]
+ =\left.\frac{d}{ds}S_{\mathrm{gen},\pm}(s)\right|_{s=0}
+ =\frac{1}{4G}\int_\mu \Theta_\pm h\,dA .
+ \label{eq:theta}
+\end{equation}
+We require $\Theta_+=0$, $\Theta_-\le0$ and a Cauchy slice of the wedge on which every surface $\nu$ enclosing $\mu$ satisfies
+\begin{equation}
+ S_{\mathrm{gen}}[L(\mu)]\le S_{\mathrm{gen}}[L(\nu)] .
+ \label{eq:min}
+\end{equation}
+The right side uses the exterior of $\nu$ itself to construct a new light sheet by \eqref{eq:light}. Our parameters are $G,M$ and $0<V_0<2$. We use the Einstein area term, allow mixtures of asymptotic vacua and retain the central projections distinguishing them in the reduced algebra. We take the finite von Neumann entropy of this restriction as the renormalized field entropy, with no subtraction of the label entropy. These physical choices delimit the claim.
+
+\section{Metric response and entropy of two sectors}
+
+\subsection{Configurations, cylinder kernel and action}
+
+Take a locally constant field $\phi\colon\mathcal M\to\{0,1\}$ on $\mathcal M=\{(U,V):UV<1\}\times S^2$. The radial region is star-shaped about the origin and $S^2$ is connected, so $\mathcal M$ is connected. Evaluation at any point and formation of a constant field are inverse maps. On a finite graph the corresponding constraint equates the labels at both ends of each edge~\cite{finiteqft}. If every vertex is reachable from a root, propagating equality along paths again leaves exactly two configurations.
+
+In label order $0,1$ let $\rho_p=\operatorname{diag}(p,1-p)$ with $0\le p\le1$. This matrix is positive semidefinite with unit trace. For any $x,y\in\mathcal M$, let $K_{ij}$ be one if some configuration has $\phi(x)=i,\phi(y)=j$ and zero otherwise. For every metric family $g_s$ we obtain
+\begin{equation}
+ K=I_2,\qquad W_p(g_s)=-\log\operatorname{Re}\operatorname{Tr}(\rho_p K)=0,
+ \qquad \frac{d}{ds}W_p(g_s)=0 .
+ \label{eq:stress}
+\end{equation}
+The last equality is the metric response checked in Lean. Taking $W_p$ as the entire matter effective action, the variational definition of the stress tensor gives $\langle T_{ab}\rangle=0$. With zero cosmological constant the semiclassical equation reduces to the vacuum Einstein equation.
+
+\subsection{Restriction to a nonempty region}
+
+Let $\varnothing\ne Y\subset\mathcal M$. Evaluating a restriction of a global configuration at any point of $Y$ recovers its unique label. Even disconnected components share that label. The projection $\mathbf1_{\{\phi(x)=j\}}$ has expectation $p_j$, where $(p_0,p_1)=(p,1-p)$. For two nonempty pieces the shared-label state satisfies
+\begin{equation}
+ \rho_{12}=\sum_{j=0}^1p_j |j,j\rangle\langle j,j|,\qquad
+ \operatorname{Tr}_2\rho_{12}=\rho_p .
+ \label{eq:trace}
+\end{equation}
+More generally the density matrix indexed by distinct restrictions is $\rho_p$ up to relabeling. Continuous functional calculus with $f(0)=0$ and $f(x)=-x\log x$ for $x>0$ gives
+\begin{equation}
+ S_{\mathrm{out}}[Y]=\operatorname{Re}\operatorname{Tr} f(\rho_Y)
+ =-p\log p-(1-p)\log(1-p)=H_2(p).
+ \label{eq:entropy}
+\end{equation}
+Every nonempty cutoff gives the same constant, hence the same limit. This argument uses only field restrictions and applies on null hypersurfaces. We now set $p=1/2$. Equation~\eqref{eq:entropy} gives $\log 2$ once we have identified the prescribed light sheet and shown that it is nonempty.
+
+\section{Schwarzschild geometry and ADM mass}
+
+\subsection{Radius, vacuum equation and horizon curvature}
+
+Let $R=2GM$, $y=r/R$ and $F(y)=(y-1)e^y$. On $y>0$, $F'(y)=ye^y>0$ and the range of $F$ is $(-1,\infty)$. Thus for $UV<1$ the following relation determines a unique smooth positive radius.
+\begin{equation}
+ F(y)=-UV,\qquad ds^2=-C\,dU\,dV+r^2d\Omega^2,\qquad C=\frac{4R^2}{ye^y}.
+ \label{eq:kruskal}
+\end{equation}
+For $V>0$ put $v=2R\log V$. Using $dr=-R(V\,dU+U\,dV)/(ye^y)$ gives the ingoing metric $ds^2=-f\,dv^2+2\,dv\,dr+r^2d\Omega^2$, with $f=1-R/r$. The inverse radial block has $g^{vv}=0$, $g^{vr}=1$, $g^{rr}=f$. Substitution into the connection formula and contraction leave only the following components up to symmetry.
+\begin{equation}
+ R_{vv}=f b,\quad R_{vr}=-b,\quad b=\tfrac12 f''+f'/r,\quad
+ R_{\theta\theta}=1-f-rf',\quad R_{\varphi\varphi}=\sin^2\theta\,R_{\theta\theta}.
+ \label{eq:vac}
+\end{equation}
+Since $f'=R/r^2$ and $f''=-2R/r^3$, all components vanish. The coordinate calculation assumes $r\ne0$ and $\sin\theta\ne0$. At $r=R$ let $i\mapsto\bar i$ exchange $v,r$ and fix both angular indices. For $d=(1,1,R^2,R^2\sin^2\theta)$ the only nonzero entries in row $i$ are $g_{i\bar i}=d_i$ and $g^{i\bar i}=1/d_i$. Substitution of $f=0$, $f'=1/R$, $f''=-2/R^2$ in the curvature components and use of $\sin^2\theta+\cos^2\theta=1$ give
+\begin{equation}
+ \mathcal K_H=R_{abcd}R^{abcd}\big|_{r=R}
+ =\sum_{k,l,i,j}\frac{d_k}{d_l d_i d_j}
+ R^k{}_{lij}R^{\bar k}{}_{\bar l\bar i\bar j}\Big|_{r=R}
+ =\frac{12}{R^4}.
+ \label{eq:curv}
+\end{equation}
+
+\subsection{Surface integral at the asymptotic end}
+
+For the mass calculation use a static slice $dv=dr/f$ in the right exterior $r>R$. The entropy comparison below uses a separate horizon-crossing slice. The static spatial metric is $f^{-1}dr^2+r^2d\Omega^2$. In Cartesian coordinates $x$ write $r=|x|$ and $n_i=x_i/r$. Then
+\begin{equation}
+ g_{ij}=\delta_{ij}+a n_i n_j,\qquad a=\frac{R}{r-R},\qquad
+ |g_{ij}-\delta_{ij}|\le\frac{2R}{r}\quad(r\ge2R).
+ \label{eq:flat}
+\end{equation}
+From $\partial_k n_i=(\delta_{ik}-n_i n_k)/r$, summing over $j$ gives $\partial_j g_{ij}=(a'+2a/r)n_i$ and $\partial_i g_{jj}=a'n_i$. The normal flux density is $2a/r$. Integration with Euclidean area gives
+\begin{equation}
+ m(r)=\frac{1}{16\pi G}\int_{|x|=r} n_i(\partial_j g_{ij}-\partial_i g_{jj})\,dA_0
+ =\frac{Rr}{2G(r-R)}\ \longrightarrow\ \frac{R}{2G}=M_{\mathrm{ADM}}=M .
+ \label{eq:adm}
+\end{equation}
+
+\subsection{Horizon cut and area normalization}
+
+Put $t=U+V$ and $X=(V-U)/2$, so $t$ is twice the usual Kruskal time $T$. Set
+\begin{equation}
+ \mu=\{U=0,V=V_0\}\times S^2,\qquad
+ C_*=\{t=V_0,\ X\ge V_0/2\}\times S^2 .
+ \label{eq:cut}
+\end{equation}
+On $C_*$, $U=V_0/2-X\le0$ and $V=V_0/2+X>0$, so $r\ge R$. The induced metric is $C\,dX^2+r^2d\Omega^2$. Its inner boundary $\mu$ is a smooth compact spacelike sphere of radius $R$. Truncating the product at $X=b$ gives an oriented boundary equal to the outer sphere minus $\mu$, establishing homology to the right end.
+
+For a common area measure let $z\in\mathbb R^2$ and $D_z=4+|z|^2$. The inverse stereographic map $q(z)=(4z/D_z,1-8/D_z)$ covers the sphere except for the north pole. The cross product of its derivative columns has norm $w(z)=16/D_z^2$. Define $d\Omega$ by pushing $w\,d^2z$ forward under $q$. Polar integration gives
+\begin{equation}
+ \int_{S^2}d\Omega=2\pi\int_0^\infty\frac{16u\,du}{(4+u^2)^2}=4\pi,
+ \qquad A(\mu)=\int_{S^2}R^2\,d\Omega=4\pi R^2 .
+ \label{eq:area}
+\end{equation}
+
+\section{Causal domain, light sheet and quantum expansions}
+
+\subsection{Cauchy slice and outer wedge}
+
+Parametrize a causal worldline by $t$ on an open interval. The functions $U,V$ are nondecreasing with $U+V=t$, and $\omega\in S^2$ is absolutely continuous on compact subintervals. Almost everywhere,
+\begin{equation}
+ r^2|\dot\omega|^2\le C\dot U\dot V\le C/4,\qquad
+ |\dot\omega|\le\sqrt C/(2r).
+ \label{eq:speed}
+\end{equation}
+The second bound uses $\dot U+\dot V=1$. Inextendibility within a region means that no finite endpoint of the parameter interval has a regular limit in that region. First take a nonempty inextendible curve in the full spacetime. If it stays below $t=V_0$, its future endpoint is $b\le V_0<2$. Monotonicity and the sum constraint make both $U,V$ $1$-Lipschitz, so they have finite limits. If both limits are positive their product is at most $b^2/4<1$. If both are negative the product is bounded by its value at any earlier point. Otherwise it is nonpositive. Thus the limiting pair satisfies $UV<1$. Equation~\eqref{eq:speed} bounds the angular speed uniformly on a tail, and integration gives an angular limit as well, a contradiction. Time reversal treats curves above $V_0$ since $-V_0<2$. Every such curve therefore crosses $t=V_0$ exactly once.
+
+For a point with $U\le0,V\ge V_0$, use monotonicity of $U$ back to the crossing if $t\ge V_0$ and of $V$ forward to it otherwise. In either case the crossing lies in $C_*$. Conversely, for $U>0$ or $V<V_0$, hold that coordinate and the angles fixed on the maximal regular interval. This gives an inextendible radial null line missing $C_*$. Thus
+\begin{equation}
+ D(C_*)=\{U\le0,V\ge V_0\}\times S^2,\qquad
+ W=O_W(\mu)=\{U<0,V>V_0\}\times S^2 .
+ \label{eq:wedge}
+\end{equation}
+Now take a curve inextendible within $W$. If it stays below $V_0$, its future limit has $V>V_0$ and $U=b-V<0$, hence lies in $W$. If it stays above $V_0$, its past limit has $U<0$ and $V>V_0$, giving the same contradiction. Thus $C_*\cap W$ is Cauchy for $W$. For every nonempty causal curve $c$ inextendible within $W$,
+\begin{equation}
+ \exists!\,\tau\in\operatorname{dom} c\quad t(c(\tau))=V_0 .
+ \label{eq:cross}
+\end{equation}
+
+A future timelike tangent has $\dot U\dot V>0$ and $\dot U+\dot V>0$, so both coordinates increase strictly. From $V=V_0,U<0$ a short straight segment increasing both coordinates at fixed angle enters $W$. No such timelike path can enter from $U=0$. By \eqref{eq:light},
+\begin{equation}
+ L(\mu)=\{U=0,V\ge V_0\}\times S^2\supset\mu,\qquad
+ S_{\mathrm{out}}[L(\mu)]=\log 2 .
+ \label{eq:horizon}
+\end{equation}
+
+\subsection{First variations for arbitrary angular profiles}
+
+At any horizon cut $V=a\ge V_0$, take $V$ as outgoing affine parameter. Along the generator $dv/dV=2R/V$ and $d^2v/dV^2=-2R/V^2$, so the acceleration cancels the term with $\Gamma^v_{vv}=1/(2R)$. Inward, $-\partial_r$ is affine since $\Gamma^i_{rr}=0$. For any continuous $h\colon S^2\to\mathbb R$, put $\lambda=s h(\omega)$. The two graphs and their area densities are
+\begin{equation}
+ \begin{aligned}
+ Y_+(s):\quad &(U,V)=(0,a+\lambda), & b_+(s,\omega)&=R^2,\\
+ Y_-(s):\quad &(U,V)=\bigl(-F((R-\lambda)/R)/a,a\bigr),&
+ b_-(s,\omega)&=(R-\lambda)^2 .
+ \end{aligned}
+ \label{eq:graphs}
+\end{equation}
+By compactness, $|\lambda|<\min\{a,R\}$ for small $|s|$, so both graphs are nonempty and lie in the regular coordinate domain. For smooth profiles each graph holds one null coordinate fixed, so the $dU\,dV$ term drops out of the pullback. The density integral extends to continuous profiles. Lean evaluates the restricted entropy on the graphs. For smooth deformations the outgoing null normals locally generate a nonempty null patch. By \eqref{eq:entropy} the graph, the patch and the light sheet containing it all have the same field entropy, hence the same entropy variation.
+
+Integrate $b_\pm$, divide by $4G$ and add the constant $\log 2$. In the expansion of $(R-sh)^2$ the constant and quadratic terms have zero derivative at $s=0$. Hence
+\begin{equation}
+ D_+ S_{\mathrm{gen}}[h]=0,\qquad
+ D_- S_{\mathrm{gen}}[h]=\int_{S^2}\frac{R^2}{4G}\left(-\frac2R\right)h\,d\Omega .
+ \label{eq:var}
+\end{equation}
+Comparison with \eqref{eq:theta} gives the continuous representatives $\Theta_+=0$ and $\Theta_-=-2/R<0$. This holds for every $a\ge V_0$, so $\mu$ is quantum marginally trapped and the outgoing expansion vanishes throughout the light sheet.
+
+\section{Exterior generalized-entropy minimality}
+
+\subsection{Enclosure and comparison light sheet}
+
+Identify $C_*$ with $E=[V_0/2,\infty)\times S^2$. Let $\Sigma$ be a compact, locally compact Hausdorff $C^1$ two-manifold with its Borel structure. Take a topological embedding $\sigma=(X,P)\colon\Sigma\to E$ with $C^1$ radial and $\mathbb R^3$-valued angular components. Write $\nu=\sigma(\Sigma)$. An enclosure is specified by a set $B\subset E$ satisfying
+\begin{equation}
+ \mu\subseteq B,\qquad \partial_E B\subseteq\nu,\qquad
+ \overline B\ \text{compact},\qquad O=E\setminus\overline B .
+ \label{eq:enclose}
+\end{equation}
+For an ordinary enclosing surface one can take the region between it and the inner sphere. Connectedness, orientation and a radial graph representation are unnecessary. The open set $O$ is nonempty since $\overline B$ has bounded radial coordinate. Its image $A_O$ in spacetime avoids the inner boundary and is relatively open in the full $t=V_0$ slice. The comparison light sheet is
+\begin{equation}
+ W_O=\operatorname{int}D(A_O),\qquad
+ L(\nu)=\partial W_O\setminus I^-(W_O)\ne\varnothing .
+ \label{eq:comparison}
+\end{equation}
+To prove nonemptiness first show $A_O\subset W_O$. Around a point of $A_O$ take a small slice ball contained in $A_O$. Every inextendible causal curve through a sufficiently close spacetime point crosses $t=V_0$. Each null coordinate changes by at most $|t-V_0|$ up to that crossing, keeping the radial pair in a regular neighborhood. Equation~\eqref{eq:speed} gives a uniform angular speed bound there. Hence the crossing stays in the ball. This gives an open neighborhood in the domain of dependence.
+
+Truncate $\overline O$ at the $X$ coordinate of any point of $O$. The resulting nonempty compact set has a minimum of $X$. Its image $p_*$ lies in $\overline{A_O}\subset\overline{W_O}$ and maximizes $U=V_0/2-X$ on $\overline{A_O}$. Through every point of $D(A_O)$ the fixed-$U$ radial null line must meet $A_O$, so $U\le U(p_*)$ on the domain. Openness excludes $p_*$ from $W_O$, and strict increase of $U$ on timelike paths excludes it from $I^-(W_O)$. Thus $p_*\in L(\nu)$.
+
+\subsection{Angular projection and area bound}
+
+Fix $\omega\in S^2$. The radial ray starts in $B$ and eventually leaves $\overline B$. By connectedness it meets $\partial_E B$, so $P(\Sigma)=S^2$. In local coordinates $\xi^1,\xi^2$, write the derivative columns as $(u,x)$ and $(v,y)$ with $x,y\in\mathbb R^3$. The Gram determinant of the induced metric gives the area density $J_\sigma$ via
+\begin{equation}
+ J_\sigma^2=r^4|x\times y|^2+C r^2|v x-u y|^2
+ \ge R^4|P\cdot(x\times y)|^2 .
+ \label{eq:gram}
+\end{equation}
+Cover $\Sigma$ by finitely many compact sets inside coordinate domains. Removing earlier sets successively gives disjoint Borel pieces. Integrate $J_\sigma$ over their coordinate images. Continuity bounds the density on each original compact set, so the sum is finite. Under a change of coordinates the density acquires the absolute Jacobian determinant of the transition map. Refining two partitions by intersections and changing variables on each intersection proves independence of the cover.
+
+Discard points projecting to the north pole. Let $D_i$ be the remaining coordinate images and let $F_i=q^{-1}\circ P$ in those coordinates. The chain rule gives $|P\cdot(x\times y)|=w(F_i)|\det DF_i|$. For every measurable $H$ set $E_H=D_i\cap F_i^{-1}(H)$. The area formula gives $|F_i(E_H)|\le\int_{E_H}|\det DF_i|\,d^2\xi$. Integrating this measure inequality against the nonnegative weight $w$ yields
+\begin{equation}
+ \int_{F_i(D_i)} w(z)\,d^2z
+ \le\int_{D_i} w(F_i)|\det DF_i|\,d^2\xi
+ \le R^{-2}\int_{D_i}J_\sigma\,d^2\xi .
+ \label{eq:weight}
+\end{equation}
+Surjectivity ensures that the images cover the plane. Overlap from folds can only increase the sum of the left sides. Using \eqref{eq:area}, \eqref{eq:comparison} and \eqref{eq:entropy} gives
+\begin{equation}
+ A(\nu)\ge4\pi R^2,\qquad
+ S_{\mathrm{gen}}[L(\nu)]-S_{\mathrm{gen}}[L(\mu)]
+ =\frac{A(\nu)-4\pi R^2}{4G}\ge0 .
+ \label{eq:projection}
+\end{equation}
+
+\section{Violation and scope}
+
+\subsection{The gap and two scale estimates}
+
+Equation~\eqref{eq:adm} fixes the mass, while \eqref{eq:var} and \eqref{eq:projection} verify the cut conditions. Inserting \eqref{eq:area} and \eqref{eq:horizon} into \eqref{eq:qpi} gives
+\begin{equation}
+ S_{\mathrm{gen}}[L(\mu)]=4\pi G M^2+\log 2,\qquad
+ 4\pi G M_{\mathrm{ADM}}^2-S_{\mathrm{gen}}[L(\mu)]=-\log 2 .
+ \label{eq:negative}
+\end{equation}
+Since $4\pi G>0$, $\log 2>0$ and $M>0$, taking the positive square root yields
+\begin{equation}
+ M_{\mathrm{ADM}}<\sqrt{\frac{S_{\mathrm{gen}}[L(\mu)]}{4\pi G}} .
+ \label{eq:failure}
+\end{equation}
+For any lower radius bound $B$, in fixed units take $R=\max\{B,1\}$, $M=R/(2G)$ and $V_0=1$. The proof still applies. Given $\varepsilon>0$, choose $B=\max\{1,12G^2/\varepsilon+1\}$. Since $R^4\ge R>12G^2/\varepsilon$, \eqref{eq:curv} gives
+\begin{equation}
+ R\ge B,\qquad G^2\mathcal K_H=12G^2/R^4<\varepsilon .
+ \label{eq:scale}
+\end{equation}
+
+\subsection{Sector choice and mass function}
+
+Fixing the asymptotic label forces $p=0$ or $1$ by connectedness. Then $H_2(p)=0$ and \eqref{eq:qpi} is saturated. Conditioning on the asymptotic label also gives $H(\phi_L\mid\phi_\infty)=0$ because the labels agree configuration by configuration. The physical theory must determine whether mixtures are admissible and whether the entropy of the center is counted.
+
+The gap is constant in entropy units. Its magnitude relative to the area term is $G\log 2/(\pi R^2)$. Section~4.3 of Ref.~\cite{qib} discusses possible field-dependent quantum corrections to the mass function itself. Equation~\eqref{eq:failure} tests the function displayed in \eqref{eq:qpi}. Small curvature does not exclude a finite entropy correction of the same order. The general fixed-sector question is also left open.
+
+\subsection{Further observations}
+
+For a finite set of labels in the same construction, the diagonal calculation in \eqref{eq:entropy} gives $H(p)=-\sum_jp_j\log p_j$, hence a gap of $-H(p)$. Apply $\log x\le x-1$ at $x=1/(Np_j)$ for each $p_j>0$, multiply by $p_j$ and sum. This gives $H(p)\le\log N$, with equality for uniform weights. This extension concerns only this static family. The Lean theorem uses two equally weighted labels.
+
+The label entropy is constant across nonempty restrictions, so it leaves entropy changes in the generalized second law and quantum focusing unchanged~\cite{qfc,wall}. With a single-label reference state the mixture has weight outside the reference support, giving infinite relative entropy. A full-support reference still requires a choice of absolute entropy normalization~\cite{casini}. These interpretations and the finite-label extension are separate from the formal results below.
+
+\section{Correspondence with the Lean proof}
+
+In \texttt{QuantumPenroseFormalization.lean}, the namespace is \texttt{QuantumPenrose}. The theorem \texttt{strict\_quantum\_penrose\_counterexample} assumes $G>0$, $M>0$ and $0<V_0<2$. The first table lists every field of \texttt{StrictQuantumPenroseCounterexample} in declaration order. Some namespaces are omitted, and $V_0$ denotes the parameter $v_0$.
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcl@{}}
+\hline
+Field & Equation & Supporting theorem \\
+\hline
+\texttt{lightNonempty} & \eqref{eq:horizon} & \texttt{causalLightsheet\_nonempty} \\
+\texttt{lightOnHorizon} & \eqref{eq:horizon} & \texttt{mem\_causalLightsheet\_iff} \\
+\texttt{admMass} & \eqref{eq:adm} & \texttt{schwarzschild\_ADM\_limit} \\
+\texttt{asymptoticFlat} & \eqref{eq:flat} & \texttt{schwSpatialMetric\_falloff} \\
+\texttt{areaNormalization} & \eqref{eq:area} & \texttt{roundAngularMeasure\_horizon\_area} \\
+\texttt{vacuum} & \eqref{eq:vac} & \texttt{efSchwarzschild\_vacuum} \\
+\texttt{horizonCurvature} & \eqref{eq:curv} & \texttt{efHorizonKretschmann\_eq} \\
+\texttt{zeroMatterMetricResponse} & \eqref{eq:stress} & \texttt{locallyConstantMatterAction\_metric\_variation} \\
+\texttt{outerCauchySlice} & \eqref{eq:cross} & \texttt{crosses\_open\_wedge\_slice} \\
+\texttt{marginalAndFutureNonexpanding} & \eqref{eq:var} & \texttt{horizon\_affine\_quantum\_marginal} \\
+\texttt{exteriorMinimal} & \eqref{eq:projection} & \texttt{causal\_lightsheet\_minimality\_for\_enclosing\_region} \\
+\texttt{exactGap} & \eqref{eq:negative} & \texttt{causal\_lightsheet\_quantum\_penrose\_gap} \\
+\texttt{strictFailure} & \eqref{eq:failure} & \texttt{causal\_lightsheet\_quantum\_penrose\_gap} \\
+\hline
+\end{tabular*}
+\end{center}
+\subsection{Definitions, matter and geometry}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcl@{}}
+\hline
+Step & Eq. & Definition or theorem \\
+\hline
+Future boundary & \eqref{eq:light} & \texttt{futureExteriorBoundary} \\
+Generalized entropy & \eqref{eq:qpi} & \texttt{genEntropy} \\
+Graph functional & \eqref{eq:theta} & \texttt{nullGraphGeneralizedEntropy} \\
+Cylinder kernel & \eqref{eq:stress} & \texttt{locallyConstantCylinderKernel\_eq\_one} \\
+Partial trace & \eqref{eq:trace} & \texttt{jointSectorDensity\_partialTrace} \\
+Restricted labels & \eqref{eq:entropy} & \texttt{regionLabelEquiv} \\
+Restriction entropy & \eqref{eq:entropy} & \texttt{continuumCutEntropy\_eq} \\
+Binary entropy & \eqref{eq:entropy} & \texttt{sectorVonNeumannEntropy\_eq} \\
+Cutoff limit & \eqref{eq:entropy} & \texttt{continuumCutEntropy\_cutoff\_limit} \\
+Radial metric & \eqref{eq:kruskal} & \texttt{ef\_radial\_metric\_in\_kruskal} \\
+Ricci components & \eqref{eq:vac} & \texttt{efRicci\_formula} \\
+Curvature contraction & \eqref{eq:curv} & \texttt{efHorizonKretschmann\_is\_contraction} \\
+Static spatial metric & \eqref{eq:flat} & \texttt{schwarzschild\_static\_cartesian\_pullback} \\
+Normal flux & \eqref{eq:adm} & \texttt{chartADMNormalFlux\_eq} \\
+Exterior slice & \eqref{eq:cut} & \texttt{physicalOuterSlice} \\
+Spherical weight & \eqref{eq:area} & \texttt{stereoAreaWeight\_integral} \\
+\hline
+\end{tabular*}
+\end{center}
+
+\subsection{Causality, variations and area comparison}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcl@{}}
+\hline
+Step & Eq. & Definition or theorem \\
+\hline
+Angular speed & \eqref{eq:speed} & \texttt{kruskal\_causal\_angular\_speed} \\
+Slice crossing & \eqref{eq:wedge} & \texttt{KruskalCausalWorldline.crosses\_central\_time} \\
+Causal domain & \eqref{eq:wedge} & \texttt{mem\_causalOuterDomain\_iff} \\
+Open wedge & \eqref{eq:wedge} & \texttt{interior\_causalOuterDomain} \\
+Light-sheet entropy & \eqref{eq:horizon} & \texttt{causalLightsheet\_entropy} \\
+Outgoing parameter & \eqref{eq:graphs} & \texttt{ef\_outgoing\_horizon\_is\_affine} \\
+Ingoing parameter & \eqref{eq:graphs} & \texttt{ef\_ingoing\_radial\_is\_affine} \\
+Displaced radius & \eqref{eq:graphs} & \texttt{ingoingAffineRadius} \\
+Constant field entropy & \eqref{eq:var} & \texttt{shapeCutEntropyFamily\_constant} \\
+Enclosure & \eqref{eq:enclose} & \texttt{EnclosingRegion} \\
+Nonempty sheet & \eqref{eq:comparison} & \texttt{comparisonLightsheet\_nonempty} \\
+Density bound & \eqref{eq:gram} & \texttt{ExteriorChart.angular\_density\_bound} \\
+Weighted image & \eqref{eq:weight} & \texttt{weighted\_image\_le\_jacobian} \\
+Surjective projection & \eqref{eq:projection} & \texttt{exterior\_cut\_angular\_surjective} \\
+Cover independence & \eqref{eq:projection} & \texttt{ExteriorSurface.areaWithCover\_eq} \\
+Intrinsic area bound & \eqref{eq:projection} & \texttt{ExteriorSurface.intrinsicArea\_ge\_of\_enclosing} \\
+Equal field entropies & \eqref{eq:min} & \texttt{exterior\_minimality} \\
+Fixed-sector equality & \eqref{eq:qpi} & \texttt{fixed\_sector\_saturation} \\
+Large radius & \eqref{eq:scale} & \texttt{strict\_quantum\_penrose\_counterexample\_large\_radius} \\
+Small curvature & \eqref{eq:scale} & \texttt{strict\_quantum\_penrose\_counterexample\_small\_curvature} \\
+\hline
+\end{tabular*}
+\end{center}
+
+\subsection{Scope of the formalization}
+
+The metric response is a one-variable derivative, the asymptotic flatness field is the component bound \eqref{eq:flat}, and the expansion field gives the integrated identities \eqref{eq:var} for every continuous profile. The product-region homology argument, the interpretation of metric variation as stress, and the choices of admissible states and renormalized entropy are explained in the text. The formal variation uses graph entropy. The equality of that entropy with the field entropy on the local null patch of a smooth deformation is explained in the text.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+\end{document}

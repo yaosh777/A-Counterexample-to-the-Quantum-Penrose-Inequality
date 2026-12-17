@@ -1,0 +1,94 @@
+% !TeX program = xelatex
+% Build with XeLaTeX, BibTeX, XeLaTeX, XeLaTeX.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=19mm,bottom=19mm,left=24mm,right=24mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb}
+% Classic Computer Modern text and standard LaTeX math fonts.
+\renewcommand{\rmdefault}{cmr}
+\renewcommand{\sfdefault}{cmss}
+\renewcommand{\ttdefault}{cmtt}
+\usepackage[OT1]{fontenc}
+\usepackage{newunicodechar}
+\newunicodechar{š}{\v{s}}
+\newunicodechar{ć}{\'{c}}
+\newunicodechar{–}{\textendash}
+\usepackage{microtype,titlesec}
+\usepackage[numbers]{natbib}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Shaohui Yao},pdftitle={A Counterexample to the Quantum Penrose Inequality}}
+\title{A Counterexample to the Quantum Penrose Inequality}
+\author{Shaohui Yao}
+\date{December 18, 2026}
+\newcommand{\affiliation}{College of Physics, Nanjing University of Aeronautics and Astronautics, Nanjing, China}
+\newcommand{\email}{\href{mailto:yaosh77@qq.com}{\texttt{yaosh77@qq.com}}}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \par\begingroup\centering
+  {\fontsize{18}{22}\selectfont\bfseries\@title\par}
+  \vspace{5pt}{\large\@author\par}
+  \vspace{2pt}{\small\affiliation\par}
+  {\small\email\par}
+  \vspace{1pt}{\small\@date\par}
+  \endgroup\vspace{4pt}}
+\makeatother
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.55em}{}
+\titlespacing*{\section}{0pt}{5pt plus 2pt minus 1pt}{3pt}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt plus .5pt}
+\renewenvironment{abstract}
+  {\par\begingroup\small\leftskip=1.6em\rightskip=1.6em
+   \noindent\textbf{\abstractname.}\enspace\ignorespaces}
+  {\par\endgroup}
+\renewcommand{\bibsection}{\par\addvspace{6pt}\noindent{\bfseries\refname}\par\nobreak}
+\renewcommand{\bibfont}{\fontsize{9.6}{12}\selectfont}
+\setlength{\bibsep}{1pt}
+% Request APS titles without treating the style option as a reference.
+\makeatletter
+\AtBeginDocument{\if@filesw\immediate\write\@auxout{\string\citation{aps-options}}\fi}
+\makeatother
+\providecommand{\Eprint}[2]{\href{#1}{#2}\ignorespaces}
+\begin{document}
+\maketitle
+\fontsize{11}{12.7}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{6pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\begin{abstract}
+The classical Penrose inequality offers a way to test the weak cosmic censorship conjecture. We give a counterexample to the quantum version of the inequality. In four-dimensional semiclassical gravity, an equal mixture of two asymptotic vacua of a finite topological field with zero stress tensor adds $\log 2$ to the generalized entropy on a Schwarzschild horizon light sheet at fixed mass and area. The cut is quantum marginally trapped and minimizes generalized entropy among enclosing surfaces, thus violating the quantum Penrose inequality.
+\end{abstract}
+
+\section{Violation of the quantum Penrose inequality}
+Set $c=\hbar=1$ and $G,M>0$. In four-dimensional asymptotically flat semiclassical gravity, allow an equal mixture of two asymptotic vacua of a finite topological field and count the observable sector label in the reduced entropy. Both vacua have zero stress tensor and share the Schwarzschild geometry with $M_{\mathrm{ADM}}=M$ and $R=2GM$.
+
+Choose a quantum marginally trapped horizon cut $\mu$ homologous to the chosen end and minimizing exterior generalized entropy. On the prescribed light sheet $L(\mu)=\partial O_W(\mu)\setminus I^-(O_W(\mu))$ of its outer wedge~\cite{qpi,qib}, the mixture has $S_{\mathrm{out}}[L(\mu)]=\log 2$. Since $A(\mu)=4\pi R^2$, we have $S_{\mathrm{gen}}[L(\mu)]=A(\mu)/(4G)+S_{\mathrm{out}}[L(\mu)]=4\pi G M^2+\log 2$. Hence
+\begingroup\large
+\begin{equation}
+  M_{\mathrm{ADM}} < \sqrt{\frac{S_{\mathrm{gen}}[L(\mu)]}{4\pi G}} .
+  \label{eq:violation}
+\end{equation}
+\endgroup
+Fixing a single asymptotic vacuum sector removes the mixing entropy and restores equality.
+
+\section{Construction of the counterexample}
+\noindent\textbf{Origin of the extra light-sheet entropy.}\enspace
+A locally constant field $\phi\colon\mathcal M\to\{0,1\}$ has two constant configurations on connected spacetime~\cite{finiteqft}. The labels at any two points agree, giving the cylinder kernel $K_{ij}=\delta_{ij}$. For $\rho=I_2/2$ the matter action $-\log\operatorname{Tr}(\rho K)$ vanishes identically, so its metric variation is zero. Field projections on any nonempty light sheet distinguish both labels. The reduced state has eigenvalues $1/2,1/2$, giving entropy $\log 2$.
+
+\noindent\textbf{Choice of surface and verification of conditions.}\enspace
+Choose the right end of maximally extended Schwarzschild spacetime. In Kruskal coordinates set $\mu=\{U=0,V=V_0\}\times S^2$ with $0<V_0<2$. The exterior slice $C_*=\{U+V=V_0,U\le0\}$ joins $\mu$ to large spheres at this end. Its domain of dependence has interior $U<0,V>V_0$, so $L(\mu)=\{U=0,V\ge V_0\}\times S^2$. At each constant-$V$ cut, affine displacements $s h(\omega)$ along the outgoing and ingoing generators give radii $R$ and $R-s h(\omega)$, respectively. The field entropy is constant, so $\Theta_+=0$ and $\Theta_-=-2/R<0$.
+
+The interior of $C_*$ is Cauchy for the wedge, and $r\ge R$ there. Each compact enclosure $\nu$ meets every radial ray, so its angular projection $P$ is onto. The area formula and $dA_\nu\ge R^2|J_P|\,d^2x$ give $A(\nu)\ge4\pi R^2$. Each enclosure's own light sheet is nonempty and has the same field entropy $\log 2$, hence $S_{\mathrm{gen}}[L(\nu)]\ge S_{\mathrm{gen}}[L(\mu)]$. See \emph{Supplementary Proof} for the detailed derivation and \mbox{\texttt{QuantumPenroseFormalization.lean}} for the corresponding Lean proof.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\par\addvspace{7pt}
+\begingroup
+\fontsize{9.4}{12}\selectfont
+\noindent\textbf{AI use statement.}\enspace
+This proof (including the natural-language version and the version formalized in Lean) was given by ChatGPT (OpenAI, \mbox{GPT-6.2 Sol} and \mbox{GPT-6.3 Astra}). The author verified the formalized~proof.\par
+\endgroup
+\end{document}
