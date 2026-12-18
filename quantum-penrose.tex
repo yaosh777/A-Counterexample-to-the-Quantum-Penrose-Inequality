@@ -64,7 +64,7 @@ The classical Penrose inequality offers a way to test the weak cosmic censorship
 \section{Violation of the quantum Penrose inequality}
 Set $c=\hbar=1$ and $G,M>0$. In four-dimensional asymptotically flat semiclassical gravity, allow an equal mixture of two asymptotic vacua of a finite topological field and count the observable sector label in the reduced entropy. Both vacua have zero stress tensor and share the Schwarzschild geometry with $M_{\mathrm{ADM}}=M$ and $R=2GM$.
 
-Choose a quantum marginally trapped horizon cut $\mu$ homologous to the chosen end and minimizing exterior generalized entropy. On the prescribed light sheet $L(\mu)=\partial O_W(\mu)\setminus I^-(O_W(\mu))$ of its outer wedge~\cite{qpi,qib}, the mixture has $S_{\mathrm{out}}[L(\mu)]=\log 2$. Since $A(\mu)=4\pi R^2$, we have $S_{\mathrm{gen}}[L(\mu)]=A(\mu)/(4G)+S_{\mathrm{out}}[L(\mu)]=4\pi G M^2+\log 2$. Hence
+Let $\mu$ be a quantum marginally trapped horizon cut homologous to the chosen end. Assume that on some Cauchy slice of the outer wedge, $\mu$ minimizes exterior generalized entropy among enclosing cuts. On the prescribed light sheet $L(\mu)=\partial O_W(\mu)\setminus I^-(O_W(\mu))$~\cite{qpi,qib}, the mixture has $S_{\mathrm{out}}[L(\mu)]=\log 2$. Since $A(\mu)=4\pi R^2$, we have $S_{\mathrm{gen}}[L(\mu)]=A(\mu)/(4G)+S_{\mathrm{out}}[L(\mu)]=4\pi G M^2+\log 2$. Hence
 \begingroup\large
 \begin{equation}
   M_{\mathrm{ADM}} < \sqrt{\frac{S_{\mathrm{gen}}[L(\mu)]}{4\pi G}} .
@@ -75,12 +75,12 @@ Fixing a single asymptotic vacuum sector removes the mixing entropy and restores
 
 \section{Construction of the counterexample}
 \noindent\textbf{Origin of the extra light-sheet entropy.}\enspace
-A locally constant field $\phi\colon\mathcal M\to\{0,1\}$ has two constant configurations on connected spacetime~\cite{finiteqft}. The labels at any two points agree, giving the cylinder kernel $K_{ij}=\delta_{ij}$. For $\rho=I_2/2$ the matter action $-\log\operatorname{Tr}(\rho K)$ vanishes identically, so its metric variation is zero. Field projections on any nonempty light sheet distinguish both labels. The reduced state has eigenvalues $1/2,1/2$, giving entropy $\log 2$.
+A locally constant field $\phi\colon\mathcal M\to\{0,1\}$ has two constant configurations on connected spacetime~\cite{finiteqft}. The labels at any two points agree, giving the cylinder kernel $K_{ij}=\delta_{ij}$. For $\rho=I_2/2$ the matter action $-\log\operatorname{Tr}(\rho K)$ vanishes identically, so its metric variation is zero. On any nonempty region, field projections distinguish both labels. The reduced state has eigenvalues $1/2,1/2$, giving entropy $\log 2$.
 
 \noindent\textbf{Choice of surface and verification of conditions.}\enspace
-Choose the right end of maximally extended Schwarzschild spacetime. In Kruskal coordinates set $\mu=\{U=0,V=V_0\}\times S^2$ with $0<V_0<2$. The exterior slice $C_*=\{U+V=V_0,U\le0\}$ joins $\mu$ to large spheres at this end. Its domain of dependence has interior $U<0,V>V_0$, so $L(\mu)=\{U=0,V\ge V_0\}\times S^2$. At each constant-$V$ cut, affine displacements $s h(\omega)$ along the outgoing and ingoing generators give radii $R$ and $R-s h(\omega)$, respectively. The field entropy is constant, so $\Theta_+=0$ and $\Theta_-=-2/R<0$.
+Choose the right end of maximally extended Schwarzschild spacetime. In Kruskal coordinates set $\mu=\{U=0,V=V_0\}\times S^2$ with $0<V_0<2$. The exterior slice $C_*=\{U+V=V_0,U\le0\}\times S^2$ joins $\mu$ to large spheres at this end. Its domain of dependence has interior $U<0,V>V_0$, so $L(\mu)=\{U=0,V\ge V_0\}\times S^2$. At each constant-$V$ cut, affine displacements $s h(\omega)$ along the outgoing and ingoing generators give radii $R$ and $R-s h(\omega)$, respectively. The field entropy is constant, so $\Theta_+=0$ and $\Theta_-=-2/R<0$.
 
-The interior of $C_*$ is Cauchy for the wedge, and $r\ge R$ there. Each compact enclosure $\nu$ meets every radial ray, so its angular projection $P$ is onto. The area formula and $dA_\nu\ge R^2|J_P|\,d^2x$ give $A(\nu)\ge4\pi R^2$. Each enclosure's own light sheet is nonempty and has the same field entropy $\log 2$, hence $S_{\mathrm{gen}}[L(\nu)]\ge S_{\mathrm{gen}}[L(\mu)]$. See \emph{Supplementary Proof} for the detailed derivation and \mbox{\texttt{QuantumPenroseFormalization.lean}} for the corresponding Lean proof.
+The interior of $C_*$ is Cauchy for the wedge, and $r\ge R$ there. Each compact enclosure $\nu$ meets every radial ray, so its angular projection $P$ is onto. The area formula and $dA_\nu\ge R^2|J_P|\,d^2x$ give $A(\nu)\ge4\pi R^2=A(\mu)$. On $C_*$, both $\Sigma(\mu)=C_*$ and $\Sigma(\nu)$ extend to spatial infinity. Each has field entropy $\log 2$, so $S_{\mathrm{gen}}[\Sigma(\nu)]\ge S_{\mathrm{gen}}[\Sigma(\mu)]$. See \emph{Supplementary Proof} for details and \mbox{\texttt{QuantumPenroseFormalization.lean}} for the Lean proof.
 
 \bibliographystyle{apsrev4-2}
 \bibliography{references}
@@ -90,5 +90,94 @@ The interior of $C_*$ is Cauchy for the wedge, and $r\ge R$ there. Each compact 
 \fontsize{9.4}{12}\selectfont
 \noindent\textbf{AI use statement.}\enspace
 This proof (including the natural-language version and the version formalized in Lean) was given by ChatGPT (OpenAI, \mbox{GPT-6.2 Sol} and \mbox{GPT-6.3 Astra}). The author verified the formalized~proof.\par
+\endgroup
+
+\clearpage
+% Appendix. Its bibliography is independent of the article's BibTeX entries.
+\begingroup
+\newcommand{\Gen}{S_{\mathrm{gen}}}
+\newcommand{\Out}{S_{\mathrm{out}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\pdfbookmark[1]{Appendix: Can a mixture of asymptotic vacua violate the quantum Penrose inequality?}{app-vacua}
+{\centering\fontsize{18}{22}\selectfont\bfseries
+Appendix: Can a mixture of asymptotic vacua\\violate the quantum Penrose inequality?\par}
+\vspace{6pt}
+The quantum Penrose inequality (QPI) uses a light sheet $L$ to exclude entropy carried by distant, low-energy matter \hyperlink{cite.app-ref-1}{[1]}. Here the same bit is readable on $L$ and at infinity, yet carries no energy. \textbf{Whether the bit survives the partial trace depends on the allowed states and the observables assigned to $L$.}
+
+\pdfbookmark[2]{1. Can the two vacua be mixed within a single theory?}{app-question-1}
+\section*{1. Can the two vacua be mixed within a single theory?}
+Take a locally constant field $\phi:\mathcal M\to\{0,1\}$. Connectedness requires the labels at both ends to agree. Leaving their common value free admits both constant configurations. On $\mathbb C\oplus\mathbb C$, the mixture $\omega(a_0,a_1)=(a_0+a_1)/2$ is a positive normalized state. With unit weights, counting measure and no boundary action, the amplitudes are metric independent. Both sectors have $T_{ab}=0$ and admit the same Schwarzschild geometry and ADM mass $M$.
+
+\textbf{This constructs the mixture within this theory.} Fixing the asymptotic value would leave only one configuration. Section II A of \hyperlink{cite.app-ref-2}{[2]} requires a single asymptotic end for the outer wedge but imposes no corresponding condition on the vacuum (e.g., fixing a single vacuum sector).
+
+\pdfbookmark[2]{2. Why does tracing out the complement leave ln 2?}{app-question-2}
+\section*{2. Why does tracing out the complement leave $\ln 2$?}
+Choose a smooth unit-integral density $f$ supported in any nonempty open patch $Y\subset L$. In the full field algebra,
+\[
+ P_1^Y(\phi)=\int_Y\phi\, f=\phi_\infty\in\{0,1\},\qquad P_0^Y=1-P_1^Y .
+\]
+
+The left side uses only the field on $Y$. The common label restricts to $(i,i)$ on the two sides, so $J\ket i=\ket{i,i}$ is a readout-preserving isometry. Tracing out the complement leaves the~record~on~$Y$.
+
+More generally, any reduction preserving these readings gives sector states $\sigma_j$ with 
+\[
+ \Tr(P_i^Y\sigma_j)=\delta_{ij} .
+\]
+
+Positivity places the support of $\sigma_j$ in the range of $P_j^Y$. The supports are orthogonal, so the two diagonal blocks give \hyperlink{cite.app-ref-3}{[3]}
+\[
+ S\!\left(\tfrac{\sigma_0+\sigma_1}{2}\right)
+ -\tfrac12 S(\sigma_0)-\tfrac12 S(\sigma_1)=\ln 2 .
+\]
+
+Here each sector is one-dimensional, hence $S(\sigma_0)=S(\sigma_1)=0$. \textbf{Every reduction preserving the label gives the same mixing increment.}
+
+\textbf{When would it vanish?} If the algebra is generated only by $\partial_V\phi$, the two restrictions coincide because $\partial_V\phi=0$. Alternatively, retaining the label but conditioning on the asymptotic record gives $H(\phi_L\mid\phi_\infty)=0$. The first choice changes the observables. The second changes the entropy. Equations (4.2)--(4.3) of \hyperlink{cite.app-ref-2}{[2]} do not specify whether the reduced state on the light sheet should retain a vacuum label that can be read both on the sheet and in its complement.
+
+\pdfbookmark[2]{3. Does the conjecture require a global Cauchy surface containing all of L?}{app-question-3}
+\section*{3. Does the conjecture require a global Cauchy surface containing all of $L$?}
+\textbf{Statement of the conjecture.} Both \hyperlink{cite.app-ref-1}{[1, Eq.~(8)]} and \hyperlink{cite.app-ref-2}{[2, Eqs.~(4.10)--(4.11)]} evaluate generalized entropy on the future-outgoing light sheet $L$. Section IV C of \hyperlink{cite.app-ref-2}{[2]} requires a \textbf{Cauchy surface of the outer wedge} for comparing exterior generalized entropies at $\mu$ and its enclosures. \textbf{Neither formulation explicitly requires that a global Cauchy surface contain all of $L$.}
+
+This requirement would make the original QPI vacuous in the asymptotically flat outer-wedge setting considered here. In a globally hyperbolic spacetime, let a compact cut $\mu$ of a spacelike Cauchy surface bound a connected exterior reaching spatial infinity. Take its domain of dependence as the outer wedge. The full outgoing sheet $L$ is noncompact \hyperlink{cite.app-ref-4}{[4]}, yet as a closed subset of $J^+(\mu)$ it meets each global Cauchy surface in a compact set \hyperlink{cite.app-ref-5}{[5]}.
+
+\newpage
+\textbf{Calculation in an example.} In the Unruh-state example \hyperlink{cite.app-ref-2}{[2, Sec.~V A, just after Eq.~(5.2)]}, the authors explain that, strictly speaking, one should compute $\Gen[L]$ from the state on a global Cauchy surface $\Sigma$ containing $L$ by tracing over $\Sigma\setminus L$ and adding gravitational counterterms.
+
+\textbf{Cutoff before the singularity.} The authors likewise explain in \hyperlink{cite.app-ref-2}{[2, Sec.~IV C, after Eq.~(4.10)]} that, strictly speaking, one should terminate $L$ just before the singularity to stay in the semiclassical regime. The cut adds a second area term that can be made subleading in their example \hyperlink{cite.app-ref-2}{[2, Sec.~V A, after Eq.~(5.6)]}. \textbf{Neither formulation lists this cutoff as a separate condition for the QPI to apply.}
+
+\textbf{Why does a Cauchy surface containing only part of $L$ suffice to compute $\Out(L)$?} The field is constant, so any nonempty segment retains both labels and their probabilities (Supplementary Proof S2).
+
+By S4, $L=\partial W\setminus I^-(W)=\{U=0,V\ge V_0\}\times S^2$. For $0<V_0<B<2$, $L_B=L\cap\{V\le B\}$ lies on the Cauchy surface $\Sigma_B:\ U+V=\min\{B,\max\{V_0,V-U\}\}$. Every inextendible timelike curve crosses both levels $U+V=V_0,B$ (S4). The difference of the two sides increases strictly to the future, so each curve meets $\Sigma_B$ exactly once. Tracing out $\Sigma_B\setminus L_B$ leaves both labels with equal probabilities. Hence $\Out(L)=\Out(L_B)=\ln 2$. 
+
+The equality above shows that the field state on the finite segment $L_B$ suffices to determine the matter entropy of the full light sheet $L$. The QPI still uses the generalized entropy $\Gen[L]$ of the full sheet. Since $L$ continues along the horizon beyond $V=B$, this cut lies in the interior of $L$. Only its boundary $\mu$ contributes an area term.
+
+\textbf{Does the near-singularity cutoff apply to a light sheet on the event horizon?} Before Eq.~(8), the authors of \hyperlink{cite.app-ref-1}{[1]} allow the light sheet to end at the future endpoints of the horizon and require that no boundary other than $\mu$ have nonzero area. Cutting $L$ at $V=B$ gives $L_B$ a second boundary. After Eqs.~(4.10) and (5.6) of \hyperlink{cite.app-ref-2}{[2]}, the authors discuss a cutoff near the singularity, where the second area term can be small. In our counterexample, the light sheet follows the event horizon and the two area terms are always equal. The sheet never reaches the singularity, so this prescription does not apply.
+
+For comparison, set $c=\hbar=1$ and $M=M_{\rm ADM}$. Substituting $\Gen[L_B]$ into Eq.~(4.11) of \hyperlink{cite.app-ref-2}{[2]} and counting the Einstein area term at both ends would give
+\[
+ \Gen[L_B]=\frac{2A(\mu)}{4G}+\ln 2=8\pi GM^2+\ln 2,\qquad
+ \Gen[L_B]-4\pi GM^2=4\pi GM^2+\ln 2 .
+\]
+The equal mixture violates Eq.~(4.11) on the full light sheet $L$. If we replace $L$ with $L_B$, the second boundary alone raises the formal gap from $\ln 2$ to $4\pi GM^2+\ln 2$. Even with a single vacuum and zero mixing entropy, the modified inequality requires $M\ge\sqrt{2}\,M$, impossible for $M>0$. On the full sheet the gap of $\ln 2$ comes entirely from mixing.
+
+\pdfbookmark[2]{4. Conclusion}{app-question-4}
+\section*{4. Conclusion}
+S3--S5 give $R=2GM$, $A(\mu)=4\pi R^2$, $\Theta_+=0$, $\Theta_-=-2/R$ and $A(\nu)\ge A(\mu)$ for every enclosure $\nu$. Both exterior slices carry the same label entropy. With the Einstein area term, the minimality test in \hyperlink{cite.app-ref-2}{[2, Sec.~IV C]} and the gap in Eq.~(4.11) are
+\[
+ \Gen[\Sigma(\nu)]-\Gen[\Sigma(\mu)]=\frac{A(\nu)-A(\mu)}{4G}\ge0,\qquad
+ \Gen[L]-4\pi GM_{\rm ADM}^2=\ln 2 .
+\]
+
+\textbf{In this matter model, computing the light-sheet entropy as above yields a strict violation of Eq.~(4.11).} Because the original conjecture is not precisely defined, whether this violation meets its physical requirements remains open to interpretation.
+
+\pdfbookmark[2]{\refname}{app-references}
+\begin{thebibliography}{5}
+\bibitem{app-ref-1} R. Bousso, A. Shahbazi-Moghaddam and M. Toma\v{s}evi\'c, Phys. Rev. Lett. \textbf{123}, 241301 (2019), Eq.~(8).
+\bibitem{app-ref-2} R. Bousso, A. Shahbazi-Moghaddam and M. Toma\v{s}evi\'c, Phys. Rev. D \textbf{100}, 126010 (2019), Secs.~II A, IV A, IV C and V A.
+\bibitem{app-ref-3} H. Casini, M. Huerta and J. A. Rosabal, Phys. Rev. D \textbf{89}, 085012 (2014), Eq.~(27).
+\bibitem{app-ref-4} M. Eichmair, G. J. Galloway and D. Pollack, J. Differential Geom. \textbf{95}, 389 (2013), proof of Theorem~3.2.
+\bibitem{app-ref-5} K. Sanders, Class. Quantum Grav. \textbf{30}, 115014 (2013), Theorem~2.2.
+\end{thebibliography}
 \endgroup
 \end{document}

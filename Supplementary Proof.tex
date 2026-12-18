@@ -67,14 +67,14 @@
 \maketitle
 
 \begin{abstract}
-We test the quantum Penrose inequality in four-dimensional Schwarzschild spacetime. We allow two asymptotic vacuum sectors to mix with equal weights and retain the observable sector label in the reduced state on the light sheet. The matter action has zero metric variation, yet the light-sheet entropy is $\log 2$. We determine the outer wedge and its future light sheet, compute both affine first variations for every continuous angular profile, and prove that each enclosure has a nonempty light sheet and satisfies the required area bound. The resulting gap $4\pi G M_{\mathrm{ADM}}^2-S_{\mathrm{gen}}[L(\mu)]=-\log 2$ persists at arbitrarily small horizon curvature. Fixing a single vacuum sector restores equality in this example.
+We test the quantum Penrose inequality in four-dimensional Schwarzschild spacetime. We allow two asymptotic vacuum sectors to mix with equal weights and retain the observable sector label in the reduced state on the light sheet. The matter action has zero metric variation, yet the light-sheet entropy is $\log 2$. We determine the outer wedge and its future light sheet, compute both affine first variations for every continuous angular profile, and use the area bound for enclosing surfaces to establish exterior generalized-entropy minimality on a single Cauchy slice. The resulting gap $4\pi G M_{\mathrm{ADM}}^2-S_{\mathrm{gen}}[L(\mu)]=-\log 2$ persists at arbitrarily small horizon curvature. Fixing a single vacuum sector restores equality in this example.
 \end{abstract}
 
 \supplementcontents
 
 \section{Choice of light sheet and model assumptions}
 
-Set $c=\hbar=1$, $G>0$ and $M>0$. We test the mass function proposed by Bousso, Shahbazi-Moghaddam and Tomašević~\cite{qpi,qib}. Let $\mu$ be a smooth compact spacelike two-surface homologous to the chosen asymptotically flat end. For an exterior partial Cauchy slice $C_*$ extending to that end, write $D$ for the domain of dependence and use its interior as the open outer wedge. Following Sec.~4.3 of Ref.~\cite{qib}, set
+Set $c=\hbar=1$, $G>0$ and $M>0$. We test the mass function proposed by Bousso, Shahbazi-Moghaddam and Tomašević~\cite{qpi,qib}. Let $\mu$ be a smooth compact spacelike two-surface homologous to the chosen asymptotically flat end. For an exterior partial Cauchy slice $C_*$ extending to that end, write $D$ for the domain of dependence and use its interior as the open outer wedge. Following Sec.~IV~C of Ref.~\cite{qib}, set
 \begin{equation}
  O_W(\mu)=\operatorname{int} D(C_*),\qquad
  L(\mu)=\partial O_W(\mu)\setminus I^-\!\bigl(O_W(\mu)\bigr).
@@ -93,12 +93,12 @@ For affine displacements $s h$ along the two future null normals, the outgoing a
  =\frac{1}{4G}\int_\mu \Theta_\pm h\,dA .
  \label{eq:theta}
 \end{equation}
-We require $\Theta_+=0$, $\Theta_-\le0$ and a Cauchy slice of the wedge on which every surface $\nu$ enclosing $\mu$ satisfies
+We require $\Theta_+=0$ and $\Theta_-\le0$. Section~IV~C of the published paper also requires a Cauchy surface of the outer wedge on which every surface $\nu$ enclosing $\mu$ satisfies
 \begin{equation}
- S_{\mathrm{gen}}[L(\mu)]\le S_{\mathrm{gen}}[L(\nu)] .
+ S_{\mathrm{gen}}[\Sigma(\nu)]\ge S_{\mathrm{gen}}[\Sigma(\mu)] .
  \label{eq:min}
 \end{equation}
-The right side uses the exterior of $\nu$ itself to construct a new light sheet by \eqref{eq:light}. Our parameters are $G,M$ and $0<V_0<2$. We use the Einstein area term, allow mixtures of asymptotic vacua and retain the central projections distinguishing them in the reduced algebra. We take the finite von Neumann entropy of this restriction as the renormalized field entropy, with no subtraction of the label entropy. These physical choices delimit the claim.
+Here $\Sigma(\gamma)$ runs from $\gamma$ to the chosen spatial infinity on that same slice, for $\gamma=\mu,\nu$, with $\Sigma(\mu)=C_*$. Section~4.3 of the preprint compares light sheets. The published formulation uses exterior slices for minimality and retains $L(\mu)$ in \eqref{eq:qpi}. Our parameters are $G,M$ and $0<V_0<2$. We use the Einstein area term, allow mixtures of asymptotic vacua and retain the central projections distinguishing them in the reduced algebra. We take the finite von Neumann entropy of this restriction as the renormalized field entropy, with no subtraction of the label entropy. These physical choices delimit the claim.
 
 \section{Metric response and entropy of two sectors}
 
@@ -128,7 +128,7 @@ More generally the density matrix indexed by distinct restrictions is $\rho_p$ u
  =-p\log p-(1-p)\log(1-p)=H_2(p).
  \label{eq:entropy}
 \end{equation}
-Every nonempty cutoff gives the same constant, hence the same limit. This argument uses only field restrictions and applies on null hypersurfaces. We now set $p=1/2$. Equation~\eqref{eq:entropy} gives $\log 2$ once we have identified the prescribed light sheet and shown that it is nonempty.
+Every nonempty cutoff gives the same entropy, hence the same limit. We set $p=1/2$ from now on. The restriction argument applies equally to nonempty spacelike slices and light sheets, giving field entropy $\log 2$ on each.
 
 \section{Schwarzschild geometry and ADM mass}
 
@@ -240,33 +240,29 @@ Comparison with \eqref{eq:theta} gives the continuous representatives $\Theta_+=
 
 \section{Exterior generalized-entropy minimality}
 
-\subsection{Enclosure and comparison light sheet}
+\subsection{Enclosure and exterior slices}
 
-Identify $C_*$ with $E=[V_0/2,\infty)\times S^2$. Let $\Sigma$ be a compact, locally compact Hausdorff $C^1$ two-manifold with its Borel structure. Take a topological embedding $\sigma=(X,P)\colon\Sigma\to E$ with $C^1$ radial and $\mathbb R^3$-valued angular components. Write $\nu=\sigma(\Sigma)$. An enclosure is specified by a set $B\subset E$ satisfying
+Identify $C_*$ with $E=[V_0/2,\infty)\times S^2$. Let $\mathcal N$ be a compact, locally compact Hausdorff $C^1$ two-manifold with its Borel structure. Take a topological embedding $\sigma=(X,P)\colon\mathcal N\to E$ with $C^1$ radial and $\mathbb R^3$-valued angular components. Write $\nu=\sigma(\mathcal N)$. An enclosure is specified by a set $B\subset E$ satisfying
 \begin{equation}
  \mu\subseteq B,\qquad \partial_E B\subseteq\nu,\qquad
- \overline B\ \text{compact},\qquad O=E\setminus\overline B .
+ \overline B\ \text{compact} .
  \label{eq:enclose}
 \end{equation}
-For an ordinary enclosing surface one can take the region between it and the inner sphere. Connectedness, orientation and a radial graph representation are unnecessary. The open set $O$ is nonempty since $\overline B$ has bounded radial coordinate. Its image $A_O$ in spacetime avoids the inner boundary and is relatively open in the full $t=V_0$ slice. The comparison light sheet is
+For an ordinary enclosure take $B$ between the inner sphere and the cut. We need no orientation, connectedness or radial graph assumption. Let $O_\infty$ be the path component of $E\setminus\nu$ reaching the right spatial end and put $\Sigma(\nu)=\nu\cup O_\infty$. Since $\nu$ is compact, choose $X_0>\max_\nu X$. The entire tail $[X_0,\infty)\times S^2$ is path connected and misses $\nu$, so it lies in $O_\infty$. Thus $\Sigma(\nu)$ and $\Sigma(\mu)=C_*$ are nonempty. By \eqref{eq:entropy},
 \begin{equation}
- W_O=\operatorname{int}D(A_O),\qquad
- L(\nu)=\partial W_O\setminus I^-(W_O)\ne\varnothing .
+ S_{\mathrm{out}}[\Sigma(\nu)]=S_{\mathrm{out}}[\Sigma(\mu)]=\log 2 .
  \label{eq:comparison}
 \end{equation}
-To prove nonemptiness first show $A_O\subset W_O$. Around a point of $A_O$ take a small slice ball contained in $A_O$. Every inextendible causal curve through a sufficiently close spacetime point crosses $t=V_0$. Each null coordinate changes by at most $|t-V_0|$ up to that crossing, keeping the radial pair in a regular neighborhood. Equation~\eqref{eq:speed} gives a uniform angular speed bound there. Hence the crossing stays in the ball. This gives an open neighborhood in the domain of dependence.
-
-Truncate $\overline O$ at the $X$ coordinate of any point of $O$. The resulting nonempty compact set has a minimum of $X$. Its image $p_*$ lies in $\overline{A_O}\subset\overline{W_O}$ and maximizes $U=V_0/2-X$ on $\overline{A_O}$. Through every point of $D(A_O)$ the fixed-$U$ radial null line must meet $A_O$, so $U\le U(p_*)$ on the domain. Openness excludes $p_*$ from $W_O$, and strict increase of $U$ on timelike paths excludes it from $I^-(W_O)$. Thus $p_*\in L(\nu)$.
 
 \subsection{Angular projection and area bound}
 
-Fix $\omega\in S^2$. The radial ray starts in $B$ and eventually leaves $\overline B$. By connectedness it meets $\partial_E B$, so $P(\Sigma)=S^2$. In local coordinates $\xi^1,\xi^2$, write the derivative columns as $(u,x)$ and $(v,y)$ with $x,y\in\mathbb R^3$. The Gram determinant of the induced metric gives the area density $J_\sigma$ via
+Fix $\omega\in S^2$. The radial ray starts in $B$ and eventually leaves $\overline B$. By connectedness it meets $\partial_E B$, so $P(\mathcal N)=S^2$. In local coordinates $\xi^1,\xi^2$, write the derivative columns as $(u,x)$ and $(v,y)$ with $x,y\in\mathbb R^3$. The Gram determinant of the induced metric gives the area density $J_\sigma$ via
 \begin{equation}
  J_\sigma^2=r^4|x\times y|^2+C r^2|v x-u y|^2
  \ge R^4|P\cdot(x\times y)|^2 .
  \label{eq:gram}
 \end{equation}
-Cover $\Sigma$ by finitely many compact sets inside coordinate domains. Removing earlier sets successively gives disjoint Borel pieces. Integrate $J_\sigma$ over their coordinate images. Continuity bounds the density on each original compact set, so the sum is finite. Under a change of coordinates the density acquires the absolute Jacobian determinant of the transition map. Refining two partitions by intersections and changing variables on each intersection proves independence of the cover.
+Cover $\mathcal N$ by finitely many compact sets inside coordinate domains. Removing earlier sets successively gives disjoint Borel pieces. Integrate $J_\sigma$ over their coordinate images. Continuity bounds the density on each original compact set, so the sum is finite. Under a change of coordinates the density acquires the absolute Jacobian determinant of the transition map. Refining two partitions by intersections and changing variables on each intersection proves independence of the cover.
 
 Discard points projecting to the north pole. Let $D_i$ be the remaining coordinate images and let $F_i=q^{-1}\circ P$ in those coordinates. The chain rule gives $|P\cdot(x\times y)|=w(F_i)|\det DF_i|$. For every measurable $H$ set $E_H=D_i\cap F_i^{-1}(H)$. The area formula gives $|F_i(E_H)|\le\int_{E_H}|\det DF_i|\,d^2\xi$. Integrating this measure inequality against the nonnegative weight $w$ yields
 \begin{equation}
@@ -275,19 +271,24 @@ Discard points projecting to the north pole. Let $D_i$ be the remaining coordina
  \le R^{-2}\int_{D_i}J_\sigma\,d^2\xi .
  \label{eq:weight}
 \end{equation}
-Surjectivity ensures that the images cover the plane. Overlap from folds can only increase the sum of the left sides. Using \eqref{eq:area}, \eqref{eq:comparison} and \eqref{eq:entropy} gives
+The images cover the plane. Overlaps from folds only increase the sum on the left. Summing and using \eqref{eq:area} gives
 \begin{equation}
- A(\nu)\ge4\pi R^2,\qquad
- S_{\mathrm{gen}}[L(\nu)]-S_{\mathrm{gen}}[L(\mu)]
- =\frac{A(\nu)-4\pi R^2}{4G}\ge0 .
+ A(\nu)\ge4\pi R^2=A(\mu).
  \label{eq:projection}
 \end{equation}
+The field entropies in \eqref{eq:min} cancel by \eqref{eq:comparison}. Thus
+\begin{equation}
+ \boxed{S_{\mathrm{gen}}[\Sigma(\nu)]-S_{\mathrm{gen}}[\Sigma(\mu)]
+ =\frac{A(\nu)-A(\mu)}{4G}\ge0 .}
+ \label{eq:slicegap}
+\end{equation}
+Restoring $\hbar$ gives the denominator $4G\hbar$.
 
 \section{Violation and scope}
 
 \subsection{The gap and two scale estimates}
 
-Equation~\eqref{eq:adm} fixes the mass, while \eqref{eq:var} and \eqref{eq:projection} verify the cut conditions. Inserting \eqref{eq:area} and \eqref{eq:horizon} into \eqref{eq:qpi} gives
+Equation~\eqref{eq:adm} fixes the mass, while \eqref{eq:var} and \eqref{eq:slicegap} verify the cut conditions. Inserting \eqref{eq:area} and \eqref{eq:horizon} into \eqref{eq:qpi} gives
 \begin{equation}
  S_{\mathrm{gen}}[L(\mu)]=4\pi G M^2+\log 2,\qquad
  4\pi G M_{\mathrm{ADM}}^2-S_{\mathrm{gen}}[L(\mu)]=-\log 2 .
@@ -308,7 +309,7 @@ For any lower radius bound $B$, in fixed units take $R=\max\{B,1\}$, $M=R/(2G)$ 
 
 Fixing the asymptotic label forces $p=0$ or $1$ by connectedness. Then $H_2(p)=0$ and \eqref{eq:qpi} is saturated. Conditioning on the asymptotic label also gives $H(\phi_L\mid\phi_\infty)=0$ because the labels agree configuration by configuration. The physical theory must determine whether mixtures are admissible and whether the entropy of the center is counted.
 
-The gap is constant in entropy units. Its magnitude relative to the area term is $G\log 2/(\pi R^2)$. Section~4.3 of Ref.~\cite{qib} discusses possible field-dependent quantum corrections to the mass function itself. Equation~\eqref{eq:failure} tests the function displayed in \eqref{eq:qpi}. Small curvature does not exclude a finite entropy correction of the same order. The general fixed-sector question is also left open.
+The gap is constant in entropy units. Its magnitude relative to the area term is $G\log 2/(\pi R^2)$. Section~IV~C of Ref.~\cite{qib} discusses possible field-dependent quantum corrections to the mass function itself. Equation~\eqref{eq:failure} tests the function displayed in \eqref{eq:qpi}. Small curvature does not exclude a finite entropy correction of the same order. The general fixed-sector question is also left open.
 
 \subsection{Further observations}
 
@@ -336,7 +337,7 @@ Field & Equation & Supporting theorem \\
 \texttt{zeroMatterMetricResponse} & \eqref{eq:stress} & \texttt{locallyConstantMatterAction\_metric\_variation} \\
 \texttt{outerCauchySlice} & \eqref{eq:cross} & \texttt{crosses\_open\_wedge\_slice} \\
 \texttt{marginalAndFutureNonexpanding} & \eqref{eq:var} & \texttt{horizon\_affine\_quantum\_marginal} \\
-\texttt{exteriorMinimal} & \eqref{eq:projection} & \texttt{causal\_lightsheet\_minimality\_for\_enclosing\_region} \\
+\texttt{exteriorMinimal} & \eqref{eq:slicegap} & \texttt{exterior\_slice\_minimality} \\
 \texttt{exactGap} & \eqref{eq:negative} & \texttt{causal\_lightsheet\_quantum\_penrose\_gap} \\
 \texttt{strictFailure} & \eqref{eq:failure} & \texttt{causal\_lightsheet\_quantum\_penrose\_gap} \\
 \hline
@@ -390,13 +391,13 @@ Ingoing parameter & \eqref{eq:graphs} & \texttt{ef\_ingoing\_radial\_is\_affine}
 Displaced radius & \eqref{eq:graphs} & \texttt{ingoingAffineRadius} \\
 Constant field entropy & \eqref{eq:var} & \texttt{shapeCutEntropyFamily\_constant} \\
 Enclosure & \eqref{eq:enclose} & \texttt{EnclosingRegion} \\
-Nonempty sheet & \eqref{eq:comparison} & \texttt{comparisonLightsheet\_nonempty} \\
+Nonempty exterior & \eqref{eq:comparison} & \texttt{ExteriorSurface.exteriorSlice\_nonempty} \\
 Density bound & \eqref{eq:gram} & \texttt{ExteriorChart.angular\_density\_bound} \\
 Weighted image & \eqref{eq:weight} & \texttt{weighted\_image\_le\_jacobian} \\
 Surjective projection & \eqref{eq:projection} & \texttt{exterior\_cut\_angular\_surjective} \\
 Cover independence & \eqref{eq:projection} & \texttt{ExteriorSurface.areaWithCover\_eq} \\
 Intrinsic area bound & \eqref{eq:projection} & \texttt{ExteriorSurface.intrinsicArea\_ge\_of\_enclosing} \\
-Equal field entropies & \eqref{eq:min} & \texttt{exterior\_minimality} \\
+Slice entropies & \eqref{eq:comparison} & \texttt{slice\_entropy} \\
 Fixed-sector equality & \eqref{eq:qpi} & \texttt{fixed\_sector\_saturation} \\
 Large radius & \eqref{eq:scale} & \texttt{strict\_quantum\_penrose\_counterexample\_large\_radius} \\
 Small curvature & \eqref{eq:scale} & \texttt{strict\_quantum\_penrose\_counterexample\_small\_curvature} \\

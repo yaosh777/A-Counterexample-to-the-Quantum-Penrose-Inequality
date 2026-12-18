@@ -71,8 +71,8 @@ original future-boundary prescription for the lightsheet in the regular
 Kruskal spacetime. The witness includes the ADM limit from the Cartesian
 metric, the affine quantum expansions, and the entropy comparison for every
 compact smooth enclosing surface. The induced area is independent of the
-chart cover, and each comparison entropy uses its own future exterior
-boundary. The state permits an equal mixture of two asymptotic labels of
+chart cover. We compare exterior generalized entropies on a single Cauchy slice
+of the outer wedge. The state permits an equal mixture of two asymptotic labels of
 metric-independent locally constant matter. The theorem concerns the
 exact mass function stated in the inequality.
 -/
@@ -1053,20 +1053,16 @@ future boundary of the outer domain. -/
 def mixedHorizonEntropy (G M v₀ : ℝ) : ℝ :=
   genEntropy G (horizonArea G M) (restrictedEntropy (lightsheet v₀) (1 / 2))
 
-/-- Both areas are compared using the entropy of the same matter state
-restricted to their own nonempty light sheets. -/
-theorem restricted_lightsheet_minimality {Surface Space : Type*} [MeasurableSpace Surface]
-    {G M v₀ p : ℝ} (hG : 0 < G) (hM : 0 < M) (h₀ : 0 < v₀) (h₂ : v₀ < 2)
+/-- At the level of the coordinate model, both exterior partial slices
+carry the same label entropy. The mass comparison uses a light sheet. -/
+theorem restricted_slice_minimality {Surface Space : Type*} [MeasurableSpace Surface]
+    {G M p : ℝ} (hG : 0 < G) (hM : 0 < M)
     (area : Measure Surface) [IsFiniteMeasure area]
     (comparison : ComparisonData (horizonRadius G M) area)
-    {comparisonLight : Set Space} (hLight : comparisonLight.Nonempty) :
-    genEntropy G (horizonArea G M) (restrictedEntropy (lightsheet v₀) p) ≤
-      genEntropy G (area.real Set.univ) (restrictedEntropy comparisonLight p) := by
-  have hcut : (lightsheet v₀).Nonempty :=
-    ⟨(0, v₀), (mem_physical_lightsheet h₀.le h₂ (0, v₀)).2 ⟨rfl, le_rfl⟩⟩
-  have hHorizon := nonempty_restriction_entropy hcut p
-  have hExterior := nonempty_restriction_entropy hLight p
-  rw [hHorizon, hExterior]
+    {sliceμ sliceν : Set Space} (hμ : sliceμ.Nonempty) (hν : sliceν.Nonempty) :
+    genEntropy G (horizonArea G M) (restrictedEntropy sliceμ p) ≤
+      genEntropy G (area.real Set.univ) (restrictedEntropy sliceν p) := by
+  rw [nonempty_restriction_entropy hμ p, nonempty_restriction_entropy hν p]
   exact horizon_minimality_of_projection area hG hM
     comparison.radius comparison.jacobian comparison.outside
     comparison.jacobian_bound comparison.integrable comparison.degree_one (binaryEntropy p)
@@ -1090,9 +1086,9 @@ structure Counterexample (G M v₀ : ℝ) : Prop where
   exterior_minimal : ∀ {Surface Space : Type} [MeasurableSpace Surface]
     (area : Measure Surface) [IsFiniteMeasure area],
     ComparisonData (horizonRadius G M) area →
-    ∀ {comparisonLight : Set Space}, comparisonLight.Nonempty →
-    mixedHorizonEntropy G M v₀ ≤
-      genEntropy G (area.real Set.univ) (restrictedEntropy comparisonLight (1 / 2))
+    ∀ {sliceμ sliceν : Set Space}, sliceμ.Nonempty → sliceν.Nonempty →
+    genEntropy G (horizonArea G M) (restrictedEntropy sliceμ (1 / 2)) ≤
+      genEntropy G (area.real Set.univ) (restrictedEntropy sliceν (1 / 2))
 
   adm_limit : Tendsto (admSurfaceMass G (horizonRadius G M)) atTop (𝓝 M)
   exact_gap : 4 * Real.pi * G * M^2 - mixedHorizonEntropy G M v₀ = -Real.log 2
@@ -1114,8 +1110,8 @@ theorem two_sector_counterexample {G M v₀ : ℝ}
     exact efSchwarzschild_vacuum (horizonRadius G M) hr htheta i j
   · intro Vertex t rOut rIn outCuts inCuts hOutRadius hInRadius hOut hIn hOutCuts hInCuts
     exact horizon_restricted_expansions hG hR hOutRadius hInRadius hOut hIn hOutCuts hInCuts
-  · intro Surface Space _ area _ comparison comparisonLight hLight
-    exact restricted_lightsheet_minimality hG hM h₀ h₂ area comparison hLight
+  · intro Surface Space _ area _ comparison sliceμ sliceν hμ hν
+    exact restricted_slice_minimality hG hM area comparison hμ hν
   · simpa only [mixedHorizonEntropy, hEntropy] using hViolation.1
   · simpa only [mixedHorizonEntropy, hEntropy] using hViolation.2
 
@@ -3248,20 +3244,19 @@ theorem roundReferenceChain_integral : angularCubicalIntegral roundReferenceChai
 
 end RoundReference
 
-/-- Generalized entropy minimality for comparison patches whose oriented
-angular chain differs from the round reference by a smooth cubical boundary. -/
-theorem causal_lightsheet_minimality_of_cubical_comparison {ι : Type*} [Fintype ι]
-    {G M v₀ : ℝ} (hG : 0 < G) (hM : 0 < M) (h₀ : 0 ≤ v₀) (h₂ : v₀ < 2)
+/-- Area comparison for cubical patches, with the same state restricted
+to the two nonempty exterior partial slices. -/
+theorem slice_minimality_of_cubical_comparison {ι : Type*} [Fintype ι]
+    {G M v₀ : ℝ} (hG : 0 < G) (hM : 0 < M) (h₀ : 0 ≤ v₀)
     (p : ι → ExteriorCutPatch v₀) (orientationReversed : ι → Bool)
     {filling : FreeAbelianGroup SmoothSphereCube}
     (hComparison : exteriorAngularChain p orientationReversed - roundReferenceChain =
       angularCubicalBoundary filling)
-    {comparisonLightsheet : Set KruskalPoint} (hLight : comparisonLightsheet.Nonempty) :
+    (hμ : (physicalOuterSlice v₀).Nonempty)
+    {sliceν : Set KruskalPoint} (hν : sliceν.Nonempty) :
     let R := horizonRadius G M
-    let hR : 0 < R := by unfold R horizonRadius; positivity
-    genEntropy G (horizonArea G M)
-      (continuumCutEntropy (causalLightsheet_nonempty hR h₀ h₂) (1 / 2)) ≤
-      genEntropy G (∑ i, (p i).area R) (continuumCutEntropy hLight (1 / 2)) := by
+    genEntropy G (horizonArea G M) (continuumCutEntropy hμ (1 / 2)) ≤
+      genEntropy G (∑ i, (p i).area R) (continuumCutEntropy hν (1 / 2)) := by
   have hR : 0 < horizonRadius G M := by unfold horizonRadius; positivity
   dsimp only
   simp only [continuumCutEntropy_eq]
@@ -3272,7 +3267,7 @@ theorem causal_lightsheet_minimality_of_cubical_comparison {ι : Type*} [Fintype
 #print axioms QuantumPenrose.ExteriorCutPatch.area_ge_angularIntegral
 #print axioms QuantumPenrose.exteriorPatchArea_ge_of_cubical_homology
 #print axioms QuantumPenrose.roundReferenceChain_integral
-#print axioms QuantumPenrose.causal_lightsheet_minimality_of_cubical_comparison
+#print axioms QuantumPenrose.slice_minimality_of_cubical_comparison
 
 section WeightedArea
 
@@ -4358,7 +4353,7 @@ theorem mem_futureExteriorBoundary_of_maximal_U {R t : ℝ} {A : Set KruskalPoin
 
 end ArbitraryExteriorDomain
 
-section ComparisonLightsheets
+section ExteriorSliceCoordinates
 
 abbrev ExteriorPosition (t : ℝ) := Ici (t / 2) × RoundSphere
 
@@ -4402,82 +4397,23 @@ theorem exteriorSlicePoint_position {t : ℝ} (ht : 0 ≤ t) {p : KruskalPoint}
     rw [hu]
     linarith
 
-theorem exteriorSlice_image_relatively_open {t : ℝ} (ht : 0 ≤ t)
-    {outside : Set (ExteriorPosition t)} (hOpen : IsOpen outside)
-    (hInner : ∀ ω : RoundSphere,
-      (⟨t / 2, show t / 2 ≤ t / 2 from le_rfl⟩, ω) ∉ outside)
-    {p : KruskalPoint} (hp : p ∈ exteriorSlicePoint ht '' outside) :
-    exteriorSlicePoint ht '' outside ∈ 𝓝[centralKruskalSlice t] p := by
-  obtain ⟨q, hq, rfl⟩ := hp
-  have hx : t / 2 < q.1.val := by
-    rcases (show t / 2 ≤ q.1.val from q.1.property).eq_or_lt with h | h
-    · have he : (⟨t / 2, show t / 2 ≤ t / 2 from le_rfl⟩, q.2) = q :=
-        Prod.ext (Subtype.ext h) rfl
-      exact False.elim (hInner q.2 (he.symm ▸ hq))
-    · exact h
-  have hup : (nullCoordinates (exteriorSlicePoint ht q)).1 < 0 := by
-    change t / 2 - q.1.val < 0
-    linarith
-  have hu : ∀ᶠ y in 𝓝 (exteriorSlicePoint ht q), (nullCoordinates y).1 < 0 :=
-    nullCoordinates_continuous.fst.continuousAt.eventually_lt continuousAt_const hup
-  have hh : exteriorSlicePosition t (exteriorSlicePoint ht q) ∈ outside := by
-    rw [exteriorSlicePosition_point]
-    exact hq
-  have hm : ∀ᶠ y in 𝓝 (exteriorSlicePoint ht q), exteriorSlicePosition t y ∈ outside :=
-    (exteriorSlicePosition_continuous t).continuousAt (hOpen.mem_nhds hh)
-  have hS : ∀ᶠ y in 𝓝[centralKruskalSlice t] (exteriorSlicePoint ht q), y ∈ centralKruskalSlice t :=
-    self_mem_nhdsWithin
-  filter_upwards [hu.filter_mono nhdsWithin_le_nhds, hm.filter_mono nhdsWithin_le_nhds, hS] with y hy hu hs
-  exact ⟨exteriorSlicePosition t y, hu, exteriorSlicePoint_position ht hs hy.le⟩
+theorem exteriorSlicePoint_mem {t : ℝ} (ht : 0 ≤ t) (q : ExteriorPosition t) :
+    exteriorSlicePoint ht q ∈ physicalOuterSlice t := by
+  refine ⟨exteriorSlicePoint_time ht q, ?_⟩
+  change t / 2 - q.1.val ≤ 0
+  exact sub_nonpos.mpr q.1.property
 
-private theorem exteriorPosition_minimum_in_closure {t : ℝ}
-    {outside : Set (ExteriorPosition t)} (hne : outside.Nonempty) :
-    ∃ p ∈ closure outside, ∀ q ∈ outside, p.1.val ≤ q.1.val := by
-  obtain ⟨z, hz⟩ := hne
-  let K : Set (ExteriorPosition t) := Iic z.1 ×ˢ univ
-  have hIic : IsCompact (Iic z.1) := by
-    rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
-    have h : Subtype.val '' (Iic z.1 : Set (Ici (t / 2))) = Icc (t / 2) z.1.val := by
-      ext x
-      constructor
-      · rintro ⟨y, hy, rfl⟩
-        exact ⟨y.property, hy⟩
-      · intro hx
-        exact ⟨⟨x, hx.1⟩, hx.2, rfl⟩
-    rw [h]
-    exact isCompact_Icc
-  have hCompact : IsCompact K := hIic.prod isCompact_univ
-  have hC : IsCompact (K ∩ closure outside) := hCompact.inter_right isClosed_closure
-  have hNonempty : (K ∩ closure outside).Nonempty := ⟨z, ⟨show z.1 ≤ z.1 from le_rfl, mem_univ _⟩, subset_closure hz⟩
-  have hCont : Continuous (fun q : ExteriorPosition t => q.1.val) :=
-    continuous_subtype_val.comp continuous_fst
-  obtain ⟨p, hp, hMin⟩ := hC.exists_isMinOn hNonempty hCont.continuousOn
-  refine ⟨p, hp.2, ?_⟩
-  intro q hq
-  by_cases h : q.1 ≤ z.1
-  · exact hMin ⟨⟨h, mem_univ _⟩, subset_closure hq⟩
-  · exact (hMin ⟨⟨show z.1 ≤ z.1 from le_rfl, mem_univ _⟩, subset_closure hz⟩).trans (le_of_not_ge h)
+/-- The exterior partial slice Σ(μ), including its horizon cut. -/
+theorem physicalOuterSlice_range {t : ℝ} (ht : 0 ≤ t) :
+    physicalOuterSlice t = range (exteriorSlicePoint ht) := by
+  ext p
+  constructor
+  · intro hp
+    exact ⟨exteriorSlicePosition t p, exteriorSlicePoint_position ht hp.1 hp.2⟩
+  · rintro ⟨q, rfl⟩
+    exact exteriorSlicePoint_mem ht q
 
-def comparisonLightsheet {t : ℝ} (R : ℝ) (ht : 0 ≤ t) (outside : Set (ExteriorPosition t)) :
-    Set KruskalPoint := futureExteriorBoundary R (exteriorSlicePoint ht '' outside)
-
-theorem comparisonLightsheet_nonempty {R t : ℝ} (hR : 0 < R) (h₀ : 0 ≤ t) (h₂ : t < 2)
-    {outside : Set (ExteriorPosition t)} (hOpen : IsOpen outside) (hNe : outside.Nonempty)
-    (hInner : ∀ ω : RoundSphere,
-      (⟨t / 2, show t / 2 ≤ t / 2 from le_rfl⟩, ω) ∉ outside) :
-    (comparisonLightsheet R h₀ outside).Nonempty := by
-  obtain ⟨p, hp, hMin⟩ := exteriorPosition_minimum_in_closure hNe
-  refine ⟨exteriorSlicePoint h₀ p, ?_⟩
-  apply mem_futureExteriorBoundary_of_maximal_U (t := t) hR ⟨by linarith, h₂⟩
-  · rintro _ ⟨q, _, rfl⟩
-    exact exteriorSlicePoint_time h₀ q
-  · exact fun _ hx => exteriorSlice_image_relatively_open h₀ hOpen hInner hx
-  · exact mem_closure_image (exteriorSlicePoint_continuous h₀).continuousAt hp
-  · rintro _ ⟨q, hq, rfl⟩
-    change t / 2 - q.1.val ≤ t / 2 - p.1.val
-    exact sub_le_sub_left (hMin q hq) _
-
-end ComparisonLightsheets
+end ExteriorSliceCoordinates
 
 section SmoothExteriorMinimality
 
@@ -4485,8 +4421,7 @@ open scoped Manifold
 
 variable {S : Type*} [TopologicalSpace S] [ChartedSpace StereoPlane S]
 
-/-- The regular exterior of the bounded region separated off by a
-comparison surface. The surface can have several components. -/
+/-- The bounded side witnesses enclosure. Multiple surface components are allowed. -/
 structure EnclosingRegion {v₀ : ℝ} (σ : ExteriorSurface v₀ S) where
   region : Set (ExteriorPosition v₀)
   compactClosure : IsCompact (closure region)
@@ -4494,75 +4429,84 @@ structure EnclosingRegion {v₀ : ℝ} (σ : ExteriorSurface v₀ S) where
   containsInner : ∀ ω : RoundSphere,
     (⟨v₀ / 2, show v₀ / 2 ≤ v₀ / 2 from le_rfl⟩, ω) ∈ region
 
-namespace EnclosingRegion
+namespace ExteriorSurface
 
-variable {v₀ : ℝ} {σ : ExteriorSurface v₀ S} (cut : EnclosingRegion σ)
+variable {v₀ : ℝ} (σ : ExteriorSurface v₀ S)
 
-def outside : Set (ExteriorPosition v₀) := (closure cut.region)ᶜ
+/-- Off the cut, select the component reaching the right spatial end:
+one can reach a point beyond which an entire radial tail misses the cut. -/
+def endSide : Set (ExteriorPosition v₀) :=
+  {q | ∃ p, JoinedIn (range σ.point)ᶜ q p ∧
+    ∀ u : ExteriorPosition v₀, p.1.val ≤ u.1.val → u ∉ range σ.point}
 
-theorem outside_open : IsOpen cut.outside := isClosed_closure.isOpen_compl
+/-- Σ(ν): the cut and its exterior on the same time slice as Σ(μ). -/
+def exteriorSlice (h₀ : 0 ≤ v₀) : Set KruskalPoint :=
+  exteriorSlicePoint h₀ '' (range σ.point ∪ σ.endSide)
 
-theorem outside_nonempty : cut.outside.Nonempty := by
+theorem exteriorSlice_subset (h₀ : 0 ≤ v₀) :
+    σ.exteriorSlice h₀ ⊆ physicalOuterSlice v₀ := by
+  rintro _ ⟨q, _, rfl⟩
+  exact exteriorSlicePoint_mem h₀ q
+
+/-- The exterior contains a complete radial tail, not just the cut. -/
+theorem radial_tail [CompactSpace S] :
+    ∃ C : ℝ, ∀ q : ExteriorPosition v₀, C < q.1.val → q ∈ σ.endSide := by
   let radial : ExteriorPosition v₀ → ℝ := fun p => p.1.val
   have hc : Continuous radial := continuous_subtype_val.comp continuous_fst
-  obtain ⟨C, hC⟩ := cut.compactClosure.bddAbove_image hc.continuousOn
+  obtain ⟨C, hC⟩ := (isCompact_range σ.embedding.continuous).bddAbove_image hc.continuousOn
+  refine ⟨C, fun q hq => ?_⟩
+  have disjointTail : ∀ u : ExteriorPosition v₀, q.1.val ≤ u.1.val → u ∉ range σ.point := by
+    intro u hu hmem
+    exact (not_le.mpr (hq.trans_le hu)) (hC (mem_image_of_mem radial hmem))
+  exact ⟨q, JoinedIn.refl (disjointTail q le_rfl), disjointTail⟩
+
+theorem exteriorSlice_nonempty [CompactSpace S] (h₀ : 0 ≤ v₀) :
+    (σ.exteriorSlice h₀).Nonempty := by
+  obtain ⟨C, hC⟩ := σ.radial_tail
   let x := max C (v₀ / 2) + 1
   have hx : v₀ / 2 ≤ x := by dsimp [x]; linarith [le_max_right C (v₀ / 2)]
   let ω : RoundSphere :=
     ⟨euclideanCoordinates (stereoInverse 0), mem_sphere_zero_iff_norm.mpr (stereoInverse_angle_norm _)⟩
-  refine ⟨(⟨x, hx⟩, ω), ?_⟩
-  intro hm
-  have h := hC (mem_image_of_mem radial hm)
-  change x ≤ C at h
-  dsimp only [x] at h
-  linarith [le_max_left C (v₀ / 2)]
+  let q : ExteriorPosition v₀ := (⟨x, hx⟩, ω)
+  have hq : C < q.1.val := by change C < x; dsimp [x]; linarith [le_max_left C (v₀ / 2)]
+  exact ⟨_, q, Or.inr (hC q hq), rfl⟩
 
-theorem inner_not_mem_outside (ω : RoundSphere) :
-    (⟨v₀ / 2, show v₀ / 2 ≤ v₀ / 2 from le_rfl⟩, ω) ∉ cut.outside :=
-  fun h => h (subset_closure (cut.containsInner ω))
+end ExteriorSurface
 
-theorem lightsheet_nonempty {R : ℝ} (hR : 0 < R) (h₀ : 0 ≤ v₀) (h₂ : v₀ < 2) :
-    (comparisonLightsheet R h₀ cut.outside).Nonempty :=
-  comparisonLightsheet_nonempty hR h₀ h₂ cut.outside_open cut.outside_nonempty cut.inner_not_mem_outside
-
-end EnclosingRegion
+/-- The same two-label state is restricted to each nonempty partial slice. -/
+theorem slice_entropy {Y : Set KruskalPoint} (hY : Y.Nonempty) :
+    continuumCutEntropy hY (1 / 2) = Real.log 2 := by
+  rw [continuumCutEntropy_eq, sectorVonNeumannEntropy_eq]
+  have hlog : Real.log ((1 : ℝ) / 2) = -Real.log 2 := by
+    rw [Real.log_div (by norm_num) (by norm_num), Real.log_one, zero_sub]
+  rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, hlog]
+  ring
 
 variable
   [IsManifold 𝓘(ℝ, StereoPlane) 1 S] [CompactSpace S] [LocallyCompactSpace S]
   [T2Space S] [MeasurableSpace S] [BorelSpace S]
 
-/-- Generalized entropy comparison for any compact smooth embedded
-enclosing surface and any chosen open exterior part of its time slice.
-The entropy uses the future boundary of that exterior part's domain. -/
-theorem causal_lightsheet_minimality_for_smooth_enclosing_surfaces
-    {G M v₀ : ℝ} (hG : 0 < G) (hM : 0 < M) (h₀ : 0 ≤ v₀) (h₂ : v₀ < 2)
-    (σ : ExteriorSurface v₀ S) (cut : EnclosingRegion σ)
-    {outside : Set (ExteriorPosition v₀)} (hOpen : IsOpen outside) (hNe : outside.Nonempty)
-    (hInner : ∀ ω : RoundSphere,
-      (⟨v₀ / 2, show v₀ / 2 ≤ v₀ / 2 from le_rfl⟩, ω) ∉ outside) :
-    let R := horizonRadius G M
-    let hR : 0 < R := by unfold R horizonRadius; positivity
-    genEntropy G (horizonArea G M)
-      (continuumCutEntropy (causalLightsheet_nonempty hR h₀ h₂) (1 / 2)) ≤
-      genEntropy G (σ.intrinsicArea R)
-        (continuumCutEntropy (comparisonLightsheet_nonempty hR h₀ h₂ hOpen hNe hInner) (1 / 2)) := by
-  have hR : 0 < horizonRadius G M := by unfold horizonRadius; positivity
-  dsimp only
-  simp only [continuumCutEntropy_eq]
-  exact exterior_minimality hG
-    (σ.intrinsicArea_ge_of_enclosing hR h₀ cut.compactClosure cut.frontierSubset cut.containsInner) _
-
-theorem causal_lightsheet_minimality_for_enclosing_region
-    {G M v₀ : ℝ} (hG : 0 < G) (hM : 0 < M) (h₀ : 0 ≤ v₀) (h₂ : v₀ < 2)
+/-- PRD 100, 126010, Sec. IV C. The two slice entropies cancel exactly.
+The mass bound, separately, uses the future light sheet of μ. -/
+theorem exterior_slice_minimality
+    {G M v₀ : ℝ} (hG : 0 < G) (hM : 0 < M) (h₀ : 0 ≤ v₀)
     (σ : ExteriorSurface v₀ S) (cut : EnclosingRegion σ) :
     let R := horizonRadius G M
-    let hR : 0 < R := by unfold R horizonRadius; positivity
-    genEntropy G (horizonArea G M)
-      (continuumCutEntropy (causalLightsheet_nonempty hR h₀ h₂) (1 / 2)) ≤
-      genEntropy G (σ.intrinsicArea R)
-        (continuumCutEntropy (cut.lightsheet_nonempty hR h₀ h₂) (1 / 2)) := by
-  exact causal_lightsheet_minimality_for_smooth_enclosing_surfaces
-    hG hM h₀ h₂ σ cut cut.outside_open cut.outside_nonempty cut.inner_not_mem_outside
+    ∃ hμ : (physicalOuterSlice v₀).Nonempty, ∃ hν : (σ.exteriorSlice h₀).Nonempty,
+      let Sμ := genEntropy G (horizonArea G M) (continuumCutEntropy hμ (1 / 2))
+      let Sν := genEntropy G (σ.intrinsicArea R) (continuumCutEntropy hν (1 / 2))
+      Sν - Sμ = (σ.intrinsicArea R - horizonArea G M) / (4 * G) ∧ Sμ ≤ Sν := by
+  have hR : 0 < horizonRadius G M := by unfold horizonRadius; positivity
+  have harea : horizonArea G M ≤ σ.intrinsicArea (horizonRadius G M) :=
+    σ.intrinsicArea_ge_of_enclosing hR h₀ cut.compactClosure cut.frontierSubset cut.containsInner
+  have hν := σ.exteriorSlice_nonempty h₀
+  have hμ := hν.mono (σ.exteriorSlice_subset h₀)
+  refine ⟨hμ, hν, ?_⟩
+  dsimp only
+  rw [slice_entropy hν, slice_entropy hμ]
+  refine ⟨?_, exterior_minimality hG harea _⟩
+  unfold genEntropy
+  rw [add_sub_add_right_eq_sub, sub_div]
 
 end SmoothExteriorMinimality
 
@@ -4571,8 +4515,9 @@ end SmoothExteriorMinimality
 #print axioms QuantumPenrose.exterior_area_ge_of_angular_cover
 #print axioms QuantumPenrose.ExteriorSurface.areaWithCover_eq
 #print axioms QuantumPenrose.ExteriorSurface.intrinsicArea_ge_of_enclosing
-#print axioms QuantumPenrose.comparisonLightsheet_nonempty
-#print axioms QuantumPenrose.causal_lightsheet_minimality_for_enclosing_region
+#print axioms QuantumPenrose.ExteriorSurface.radial_tail
+#print axioms QuantumPenrose.ExteriorSurface.exteriorSlice_nonempty
+#print axioms QuantumPenrose.exterior_slice_minimality
 
 section OuterWedgeCauchySlice
 
@@ -5364,11 +5309,12 @@ structure StrictQuantumPenroseCounterexample (G M v₀ : ℝ) (h₀ : 0 ≤ v₀
     ∀ {X : Type*} [TopologicalSpace X] [ChartedSpace StereoPlane X]
     [IsManifold 𝓘(ℝ, StereoPlane) 1 X] [CompactSpace X] [LocallyCompactSpace X]
     [T2Space X] [MeasurableSpace X] [BorelSpace X],
-    ∀ (σ : ExteriorSurface v₀ X) (cut : EnclosingRegion σ),
+    ∀ (σ : ExteriorSurface v₀ X), EnclosingRegion σ →
       let R := horizonRadius G M
-      ∃ hLight : (comparisonLightsheet R h₀ cut.outside).Nonempty,
-        genEntropy G (horizonArea G M) (continuumCutEntropy lightNonempty (1 / 2)) ≤
-          genEntropy G (σ.intrinsicArea R) (continuumCutEntropy hLight (1 / 2))
+      ∃ hμ : (physicalOuterSlice v₀).Nonempty, ∃ hν : (σ.exteriorSlice h₀).Nonempty,
+        let Sμ := genEntropy G (horizonArea G M) (continuumCutEntropy hμ (1 / 2))
+        let Sν := genEntropy G (σ.intrinsicArea R) (continuumCutEntropy hν (1 / 2))
+        Sν - Sμ = (σ.intrinsicArea R - horizonArea G M) / (4 * G) ∧ Sμ ≤ Sν
   exactGap : 4 * Real.pi * G * M^2 -
     genEntropy G (horizonArea G M) (continuumCutEntropy lightNonempty (1 / 2)) = -Real.log 2
   strictFailure : M < Real.sqrt
@@ -5391,8 +5337,7 @@ theorem strict_quantum_penrose_counterexample {G M v₀ : ℝ}
   · intro v hv profile hp ω
     exact horizon_affine_quantum_marginal hG hR (h₀.trans_le hv) profile hp ω
   · intro X _ _ _ _ _ _ _ _ σ cut
-    exact ⟨cut.lightsheet_nonempty hR h₀.le h₂,
-      causal_lightsheet_minimality_for_enclosing_region hG hM h₀.le h₂ σ cut⟩
+    exact exterior_slice_minimality hG hM h₀.le σ cut
 
 /-- Counterexamples exist with horizon radii exceeding any prescribed
 lower radius, at each positive Newton constant. -/
