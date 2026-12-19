@@ -16,8 +16,8 @@
 \usepackage{microtype,titlesec}
 \usepackage[numbers]{natbib}
 \usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdfauthor={Shaohui Yao},pdftitle={A Counterexample to the Quantum Penrose Inequality}}
-\title{A Counterexample to the Quantum Penrose Inequality}
+\hypersetup{pdfauthor={Shaohui Yao},pdftitle={On the Scope of the Quantum Penrose Inequality: The Case of Vacuum Sector Mixing Entropy}}
+\title{On the Scope of the Quantum Penrose Inequality:\\The Case of Vacuum Sector Mixing Entropy}
 \author{Shaohui Yao}
 \date{December 18, 2026}
 \newcommand{\affiliation}{College of Physics, Nanjing University of Aeronautics and Astronautics, Nanjing, China}
@@ -58,40 +58,58 @@
 \setlength{\abovedisplayshortskip}{6pt}
 \setlength{\belowdisplayshortskip}{7pt}
 \begin{abstract}
-The classical Penrose inequality offers a way to test the weak cosmic censorship conjecture. We give a counterexample to the quantum version of the inequality. In four-dimensional semiclassical gravity, an equal mixture of two asymptotic vacua of a finite topological field with zero stress tensor adds $\log 2$ to the generalized entropy on a Schwarzschild horizon light sheet at fixed mass and area. The cut is quantum marginally trapped and minimizes generalized entropy among enclosing surfaces, thus violating the quantum Penrose inequality.
+The classical Penrose inequality offers a way to test the weak cosmic censorship conjecture. We ask whether its quantum counterpart applies to an equal mixture of two asymptotic vacuum sectors in Schwarzschild spacetime. If the reduced state on the light sheet retains the sector label, mixing adds $\log 2$ to the generalized entropy at fixed ADM mass and horizon area. The same horizon cut saturates the bound in either sector and violates it in the mixture.
 \end{abstract}
+\setlength{\baselineskip}{12pt}
+\titlespacing*{\section}{0pt}{4pt plus 1pt minus 1pt}{2pt}
 
-\section{Violation of the quantum Penrose inequality}
+\section{Vacuum sector mixing and the mass bound}
 Set $c=\hbar=1$ and $G,M>0$. In four-dimensional asymptotically flat semiclassical gravity, allow an equal mixture of two asymptotic vacua of a finite topological field and count the observable sector label in the reduced entropy. Both vacua have zero stress tensor and share the Schwarzschild geometry with $M_{\mathrm{ADM}}=M$ and $R=2GM$.
 
-Let $\mu$ be a quantum marginally trapped horizon cut homologous to the chosen end. Assume that on some Cauchy slice of the outer wedge, $\mu$ minimizes exterior generalized entropy among enclosing cuts. On the prescribed light sheet $L(\mu)=\partial O_W(\mu)\setminus I^-(O_W(\mu))$~\cite{qpi,qib}, the mixture has $S_{\mathrm{out}}[L(\mu)]=\log 2$. Since $A(\mu)=4\pi R^2$, we have $S_{\mathrm{gen}}[L(\mu)]=A(\mu)/(4G)+S_{\mathrm{out}}[L(\mu)]=4\pi G M^2+\log 2$. Hence
+Let $\mu$ be a quantum marginally trapped horizon cut homologous to the chosen end. Assume that on some Cauchy slice of the outer wedge, $\mu$ minimizes exterior generalized entropy among enclosing cuts. On the prescribed light sheet $L(\mu)=\partial O_W(\mu)\setminus I^-(O_W(\mu))$~\cite{qpi,qib}, the mixture has $S_{\mathrm{out}}[L(\mu)]=\log 2$. Since $A(\mu)=4\pi R^2$, we have $S_{\mathrm{gen}}[L(\mu)]=A(\mu)/(4G)+S_{\mathrm{out}}[L(\mu)]=4\pi G M^2+\log 2$. Under these assumptions,
 \begingroup\large
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
 \begin{equation}
   M_{\mathrm{ADM}} < \sqrt{\frac{S_{\mathrm{gen}}[L(\mu)]}{4\pi G}} .
   \label{eq:violation}
 \end{equation}
 \endgroup
-Fixing a single asymptotic vacuum sector removes the mixing entropy and restores equality.
+Fixing a single sector restores equality. The violation requires both an admissible mixture and a light-sheet algebra that distinguishes the two sectors (see the Appendix).
 
-\section{Construction of the counterexample}
-\noindent\textbf{Origin of the extra light-sheet entropy.}\enspace
-A locally constant field $\phi\colon\mathcal M\to\{0,1\}$ has two constant configurations on connected spacetime~\cite{finiteqft}. The labels at any two points agree, giving the cylinder kernel $K_{ij}=\delta_{ij}$. For $\rho=I_2/2$ the matter action $-\log\operatorname{Tr}(\rho K)$ vanishes identically, so its metric variation is zero. On any nonempty region, field projections distinguish both labels. The reduced state has eigenvalues $1/2,1/2$, giving entropy $\log 2$.
+With \(\hbar\) restored, vacuum sector mixing adds \(\hbar\ln 2/(4\pi G)\) to the square of the lower bound on the mass. As \(\hbar\to0\), the mixing entropy remains \(\ln 2\), but its contribution vanishes. This recovers the classical Penrose inequality \(M_{\mathrm{ADM}}\geq\sqrt{A/(16\pi G^2)}\), with equality holding exactly in this example, consistent with the classical limit in Sec.~VIII, Eqs.~(8.1)--(8.2) of Ref.~\cite{qib}.
+
+\section{The model and the geometric conditions}
+\noindent\textbf{Mixing entropy on the light sheet.}\enspace
+On a connected spacetime, a locally constant field \mbox{$\phi\colon\mathcal M\to\{0,1\}$} has two constant configurations~\cite{finiteqft}. The labels at any two points agree, so the cylinder kernel is $K_{ij}=\delta_{ij}$. For $\rho=I_2/2$ the matter action $-\log\operatorname{Tr}(\rho K)$ vanishes identically, so its metric variation is zero. Field projections on any nonempty region distinguish the labels. The reduced state has eigenvalues $1/2,1/2$ and entropy $\log 2$.
 
 \noindent\textbf{Choice of surface and verification of conditions.}\enspace
 Choose the right end of maximally extended Schwarzschild spacetime. In Kruskal coordinates set $\mu=\{U=0,V=V_0\}\times S^2$ with $0<V_0<2$. The exterior slice $C_*=\{U+V=V_0,U\le0\}\times S^2$ joins $\mu$ to large spheres at this end. Its domain of dependence has interior $U<0,V>V_0$, so $L(\mu)=\{U=0,V\ge V_0\}\times S^2$. At each constant-$V$ cut, affine displacements $s h(\omega)$ along the outgoing and ingoing generators give radii $R$ and $R-s h(\omega)$, respectively. The field entropy is constant, so $\Theta_+=0$ and $\Theta_-=-2/R<0$.
 
-The interior of $C_*$ is Cauchy for the wedge, and $r\ge R$ there. Each compact enclosure $\nu$ meets every radial ray, so its angular projection $P$ is onto. The area formula and $dA_\nu\ge R^2|J_P|\,d^2x$ give $A(\nu)\ge4\pi R^2=A(\mu)$. On $C_*$, both $\Sigma(\mu)=C_*$ and $\Sigma(\nu)$ extend to spatial infinity. Each has field entropy $\log 2$, so $S_{\mathrm{gen}}[\Sigma(\nu)]\ge S_{\mathrm{gen}}[\Sigma(\mu)]$. See \emph{Supplementary Proof} for details and \mbox{\texttt{QuantumPenroseFormalization.lean}} for the Lean proof.
+The interior of $C_*$ is Cauchy for the wedge, and $r\ge R$ there. Each compact enclosure $\nu$ meets every radial ray, so its angular projection $P$ is onto. The area formula and $dA_\nu\ge R^2|J_P|\,d^2x$ give $A(\nu)\ge4\pi R^2=A(\mu)$. On $C_*$, both $\Sigma(\mu)=C_*$ and $\Sigma(\nu)$ extend to spatial infinity. The common field entropy $\log 2$ cancels in the comparison, so $S_{\mathrm{gen}}[\Sigma(\nu)]\ge S_{\mathrm{gen}}[\Sigma(\mu)]$. See \emph{Supplementary Proof} for details and \mbox{\texttt{QuantumPenroseFormalization.lean}} for the Lean proof.
 
+\begingroup
+\makeatletter
+\def\@listi{\setlength{\topsep}{2pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{1pt}}
+\makeatother
+\renewcommand{\bibfont}{\fontsize{9.6}{11}\selectfont}
+\renewcommand{\bibsection}{\par\addvspace{5pt}\noindent{\bfseries\refname}\par\nobreak}
+\setlength{\partopsep}{0pt}
 \bibliographystyle{apsrev4-2}
 \bibliography{references}
+\endgroup
 
-\par\addvspace{7pt}
+\par\addvspace{4pt}
 \begingroup
-\fontsize{9.4}{12}\selectfont
+\fontsize{9.4}{11}\selectfont
 \noindent\textbf{AI use statement.}\enspace
 This proof (including the natural-language version and the version formalized in Lean) was given by ChatGPT (OpenAI, \mbox{GPT-6.2 Sol} and \mbox{GPT-6.3 Astra}). The author verified the formalized~proof.\par
 \endgroup
 
+\titlespacing*{\section}{0pt}{5pt plus 2pt minus 1pt}{3pt}
+\setlength{\baselineskip}{12.7pt}
 \clearpage
 % Appendix. Its bibliography is independent of the article's BibTeX entries.
 \begingroup
@@ -99,9 +117,9 @@ This proof (including the natural-language version and the version formalized in
 \newcommand{\Out}{S_{\mathrm{out}}}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\ket}[1]{|#1\rangle}
-\pdfbookmark[1]{Appendix: Can a mixture of asymptotic vacua violate the quantum Penrose inequality?}{app-vacua}
+\pdfbookmark[1]{Appendix: Can a mixture of states from different asymptotic vacuum sectors be a counterexample to the quantum Penrose inequality?}{app-vacua}
 {\centering\fontsize{18}{22}\selectfont\bfseries
-Appendix: Can a mixture of asymptotic vacua\\violate the quantum Penrose inequality?\par}
+Appendix: Can a mixture of states from different\\asymptotic vacuum sectors be a counterexample\\to the quantum Penrose inequality?\par}
 \vspace{6pt}
 The quantum Penrose inequality (QPI) uses a light sheet $L$ to exclude entropy carried by distant, low-energy matter \hyperlink{cite.app-ref-1}{[1]}. Here the same bit is readable on $L$ and at infinity, yet carries no energy. \textbf{Whether the bit survives the partial trace depends on the allowed states and the observables assigned to $L$.}
 

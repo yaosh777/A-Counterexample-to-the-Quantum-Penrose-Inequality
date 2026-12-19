@@ -1,8 +1,8 @@
-# A Counterexample to the Quantum Penrose Inequality
+# On the Scope of the Quantum Penrose Inequality: The Case of Vacuum Sector Mixing Entropy
 
-**Version 2** · [Zenodo](https://zenodo.org/records/25391709) · [DOI 10.5281/zenodo.25391709](https://doi.org/10.5281/zenodo.25391709)
+**Version 3** · [Zenodo](https://zenodo.org/records/25423370) · [DOI 10.5281/zenodo.25423370](https://doi.org/10.5281/zenodo.25423370)
 
-Manuscript of A Counterexample to the Quantum Penrose Inequality. This archive contains the manuscript and supplementary proof in PDF format, their LaTeX sources, the shared BibTeX bibliography, the Lean formalization, and a checklist for verifying and reproducing the formal proof.
+Manuscript of On the Scope of the Quantum Penrose Inequality: The Case of Vacuum Sector Mixing Entropy. This archive contains the manuscript and supplementary proof in PDF format, their LaTeX sources, the shared BibTeX bibliography, the Lean formalization, and a checklist for verifying and reproducing the formal proof.
 
 ## Manuscript and supplementary proof
 
@@ -15,7 +15,7 @@ Manuscript of A Counterexample to the Quantum Penrose Inequality. This archive c
 - [Lean source](QuantumPenroseFormalization.lean)
 - [Verification and reproduction checklist (PDF)](quantum-penrose-lean-checklist.pdf)
 
-Page 3 of the checklist gives the commands for checking the source file and the axioms used by `QuantumPenrose.exterior_slice_minimality` and `QuantumPenrose.strict_quantum_penrose_counterexample` with Lean and Mathlib v4.34.1. For the checksum test, [download the original Lean file](https://raw.githubusercontent.com/yaosh777/A-Counterexample-to-the-Quantum-Penrose-Inequality/main/QuantumPenroseFormalization.lean) without changing its line endings.
+Page 3 of the checklist gives the commands for checking the source file and the axioms used by `QuantumPenrose.exterior_slice_minimality`, `QuantumPenrose.strict_quantum_penrose_counterexample`, and `QuantumPenrose.fixed_sector_saturation` with Lean and Mathlib v4.34.1. For the checksum test, [download the original Lean file](https://raw.githubusercontent.com/yaosh777/On-the-Scope-of-the-Quantum-Penrose-Inequality-The-Case-of-Vacuum-Sector-Mixing-Entropy/main/QuantumPenroseFormalization.lean) without changing its line endings.
 
 ## Licenses
 

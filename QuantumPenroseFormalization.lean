@@ -61,20 +61,20 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# The two-sector quantum Penrose counterexample
+# On the Scope of the Quantum Penrose Inequality: The Case of Vacuum Sector Mixing Entropy
 
 Lean 4.34.1 with Mathlib v4.34.1 (d13f23b723b8a846827a245b89c10fc7d3f11612).
 Run with **lake env lean QuantumPenroseFormalization.lean** in that Mathlib project.
 
-The main theorem is `strict_quantum_penrose_counterexample`. It uses the
-original future-boundary prescription for the lightsheet in the regular
-Kruskal spacetime. The witness includes the ADM limit from the Cartesian
-metric, the affine quantum expansions, and the entropy comparison for every
-compact smooth enclosing surface. The induced area is independent of the
-chart cover. We compare exterior generalized entropies on a single Cauchy slice
-of the outer wedge. The state permits an equal mixture of two asymptotic labels of
-metric-independent locally constant matter. The theorem concerns the
-exact mass function stated in the inequality.
+We compare the same Schwarzschild horizon cut in a single vacuum sector
+and in an equal mixture of two sectors. The model allows the mixture and
+retains the observable sector label in the reduced state on the light sheet.
+Under these choices, `strict_quantum_penrose_counterexample` gives a strict
+violation of the proposed bound. The mixing entropy cancels in the exterior
+comparison on one Cauchy slice but contributes log 2 on the light sheet.
+For either fixed sector, `fixed_sector_saturation` gives equality.
+Whether a physical theory admits the mixture and counts the label entropy
+is a separate question.
 -/
 
 set_option autoImplicit false
@@ -836,7 +836,7 @@ theorem horizon_genEntropy {G M : ℝ} (hG : 0 < G) (entropy : ℝ) :
   field_simp [hden]
   ring
 
-/-- Exact negative gap and the strict reverse of the conjectured bound. -/
+/-- Counting the mixing entropy gives a gap of -log 2 and reverses the mass bound. -/
 theorem mixed_sector_counterexample {G M : ℝ} (hG : 0 < G) :
     let S := genEntropy G (horizonArea G M) (binaryEntropy (1 / 2))
     4 * Real.pi * G * M^2 - S = -Real.log 2 ∧
@@ -1067,8 +1067,8 @@ theorem restricted_slice_minimality {Surface Space : Type*} [MeasurableSpace Sur
     comparison.radius comparison.jacobian comparison.outside
     comparison.jacobian_bound comparison.integrable comparison.degree_one (binaryEntropy p)
 
-/-- The parts of the counterexample supplied by the coordinate model, the
-comparison measure, and the (allowed) uniform two-sector state. -/
+/-- The coordinate model and the comparison measure give the following
+properties for the equal mixture when its sector entropy is counted. -/
 structure Counterexample (G M v₀ : ℝ) : Prop where
   vacuum_metric : ∀ (r theta : ℝ), r ≠ 0 → Real.sin theta ≠ 0 → ∀ i j : Fin 4,
     efRicci (1 - horizonRadius G M / r) (horizonRadius G M / r^2)
@@ -1751,8 +1751,8 @@ theorem fourDimensionalWedgeLightsheet_entropy {R v₀ : ℝ} (hR : 0 < R) (h₀
 
 end KruskalMatter
 
-/-- Use the continuum reduced state on the future boundary of the lifted
-Kruskal outer wedge in the generalized entropy and the strict mass bound. -/
+/-- Evaluate the mass bound for the equal mixture using the reduced
+state on the future boundary of the four-dimensional Kruskal outer wedge. -/
 theorem four_dimensional_wedge_entropy_gap {G M v₀ : ℝ}
     (hG : 0 < G) (hM : 0 < M) (h₀ : 0 ≤ v₀) :
     let R := horizonRadius G M
@@ -2928,8 +2928,8 @@ theorem causalLightsheet_entropy {R v₀ : ℝ} (hR : 0 < R) (h₀ : 0 ≤ v₀)
 
 end KruskalWorldlines
 
-/-- The strict mass bound fails when evaluated on the future boundary of
-the four-dimensional outer domain of dependence for this two-sector state. -/
+/-- The equal mixture violates the mass bound when the reduced state on
+the future boundary of the outer domain retains the sector label. -/
 theorem causal_lightsheet_quantum_penrose_gap {G M v₀ : ℝ}
     (hG : 0 < G) (hM : 0 < M) (h₀ : 0 < v₀) (h₂ : v₀ < 2) :
     let R := horizonRadius G M
@@ -5267,10 +5267,10 @@ section StrictQuantumPenroseCounterexample
 
 open scoped Manifold
 
-/-- A counterexample to the strict mass-entropy formula with the
-future-boundary prescription and the compact smooth comparison cuts of
-the exterior Cauchy slice. The state is the equal mixture of the two
-locally constant sectors. -/
+/-- Geometric conditions and strict violation for the equal two-sector
+mixture. The exterior comparison uses compact enclosing surfaces on one
+Cauchy slice. The mass bound uses the entropy on the future light sheet,
+including the entropy of the observable sector label. -/
 structure StrictQuantumPenroseCounterexample (G M v₀ : ℝ) (h₀ : 0 ≤ v₀) : Prop where
   lightNonempty : (causalLightsheet (horizonRadius G M) v₀).Nonempty
   lightOnHorizon : ∀ p, p ∈ causalLightsheet (horizonRadius G M) v₀ ↔
@@ -5339,8 +5339,8 @@ theorem strict_quantum_penrose_counterexample {G M v₀ : ℝ}
   · intro X _ _ _ _ _ _ _ _ σ cut
     exact exterior_slice_minimality hG hM h₀.le σ cut
 
-/-- Counterexamples exist with horizon radii exceeding any prescribed
-lower radius, at each positive Newton constant. -/
+/-- For every positive Newton constant the mixed state violates the bound
+at arbitrarily large horizon radii. -/
 theorem strict_quantum_penrose_counterexample_large_radius {G : ℝ} (hG : 0 < G) (lowerRadius : ℝ) :
     ∃ M : ℝ, 0 < M ∧ lowerRadius ≤ horizonRadius G M ∧
       StrictQuantumPenroseCounterexample G M 1 (by norm_num) := by
@@ -5355,8 +5355,8 @@ theorem strict_quantum_penrose_counterexample_large_radius {G : ℝ} (hG : 0 < G
   rw [hEq]
   exact le_max_left _ _
 
-/-- For any positive bound on the dimensionless horizon curvature, the
-same strict counterexample can be chosen within that bound. -/
+/-- With the same entropy prescription, the mixed state violates the
+bound at arbitrarily small dimensionless horizon curvature. -/
 theorem strict_quantum_penrose_counterexample_small_curvature {G ε : ℝ}
     (hG : 0 < G) (hε : 0 < ε) :
     ∃ M : ℝ, 0 < M ∧ StrictQuantumPenroseCounterexample G M 1 (by norm_num) ∧
@@ -5391,6 +5391,7 @@ end StrictQuantumPenroseCounterexample
 #print axioms QuantumPenrose.strict_quantum_penrose_counterexample
 #print axioms QuantumPenrose.strict_quantum_penrose_counterexample_large_radius
 #print axioms QuantumPenrose.strict_quantum_penrose_counterexample_small_curvature
+#print axioms QuantumPenrose.fixed_sector_saturation
 
 end QuantumPenrose
 

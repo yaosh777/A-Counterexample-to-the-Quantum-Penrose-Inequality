@@ -16,8 +16,8 @@
 \usepackage{microtype,titlesec}
 \usepackage[numbers]{natbib}
 \usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdfauthor={Shaohui Yao},pdftitle={A Counterexample to the Quantum Penrose Inequality}}
-\title{A Counterexample to the Quantum Penrose Inequality}
+\hypersetup{pdfauthor={Shaohui Yao},pdftitle={On the Scope of the Quantum Penrose Inequality: The Case of Vacuum Sector Mixing Entropy}}
+\title{On the Scope of the Quantum Penrose Inequality:\\The Case of Vacuum Sector Mixing Entropy}
 \author{Shaohui Yao}
 \date{December 18, 2026}
 \newcommand{\affiliation}{College of Physics, Nanjing University of Aeronautics and Astronautics, Nanjing, China}
@@ -74,7 +74,7 @@ We test the quantum Penrose inequality in four-dimensional Schwarzschild spaceti
 
 \section{Choice of light sheet and model assumptions}
 
-Set $c=\hbar=1$, $G>0$ and $M>0$. We test the mass function proposed by Bousso, Shahbazi-Moghaddam and Tomašević~\cite{qpi,qib}. Let $\mu$ be a smooth compact spacelike two-surface homologous to the chosen asymptotically flat end. For an exterior partial Cauchy slice $C_*$ extending to that end, write $D$ for the domain of dependence and use its interior as the open outer wedge. Following Sec.~IV~C of Ref.~\cite{qib}, set
+Set $c=\hbar=1$, $G>0$ and $M>0$. We test the mass function proposed by Bousso, Shahbazi-Moghaddam and Tomašević~\cite{qpi,qib}. Let $\mu$ be a smooth compact spacelike two-surface homologous to the chosen asymptotically flat end. For an exterior partial Cauchy slice $C_*$ extending to that end, write $D$ for the domain of dependence and use its interior as the open outer wedge. Following Eq.~(4.10) in Sec.~IV~C of Ref.~\cite{qib}, set
 \begin{equation}
  O_W(\mu)=\operatorname{int} D(C_*),\qquad
  L(\mu)=\partial O_W(\mu)\setminus I^-\!\bigl(O_W(\mu)\bigr).
@@ -93,12 +93,12 @@ For affine displacements $s h$ along the two future null normals, the outgoing a
  =\frac{1}{4G}\int_\mu \Theta_\pm h\,dA .
  \label{eq:theta}
 \end{equation}
-We require $\Theta_+=0$ and $\Theta_-\le0$. Section~IV~C of the published paper also requires a Cauchy surface of the outer wedge on which every surface $\nu$ enclosing $\mu$ satisfies
+We require $\Theta_+=0$ and $\Theta_-\le0$. Section~IV~C of Ref.~\cite{qib} also requires a Cauchy surface of the outer wedge on which every surface $\nu$ enclosing $\mu$ satisfies
 \begin{equation}
  S_{\mathrm{gen}}[\Sigma(\nu)]\ge S_{\mathrm{gen}}[\Sigma(\mu)] .
  \label{eq:min}
 \end{equation}
-Here $\Sigma(\gamma)$ runs from $\gamma$ to the chosen spatial infinity on that same slice, for $\gamma=\mu,\nu$, with $\Sigma(\mu)=C_*$. Section~4.3 of the preprint compares light sheets. The published formulation uses exterior slices for minimality and retains $L(\mu)$ in \eqref{eq:qpi}. Our parameters are $G,M$ and $0<V_0<2$. We use the Einstein area term, allow mixtures of asymptotic vacua and retain the central projections distinguishing them in the reduced algebra. We take the finite von Neumann entropy of this restriction as the renormalized field entropy, with no subtraction of the label entropy. These physical choices delimit the claim.
+Here $\Sigma(\gamma)$ runs from $\gamma$ to the chosen spatial infinity on that same slice, for $\gamma=\mu,\nu$, with $\Sigma(\mu)=C_*$. Section~4.3 of the preprint (arXiv:1909.02001) compares light sheets. The published formulation uses exterior slices for minimality and retains $L(\mu)$ in \eqref{eq:qpi}. Our parameters are $G,M$ and $0<V_0<2$. We use the Einstein area term, allow mixtures of asymptotic vacua and retain the central projections distinguishing them in the reduced algebra. We take the finite von Neumann entropy of this restriction as the renormalized field entropy, with no subtraction of the label entropy. Whether the quantum Penrose inequality applies to this model depends on these physical choices.
 
 \section{Metric response and entropy of two sectors}
 
@@ -311,12 +311,51 @@ Fixing the asymptotic label forces $p=0$ or $1$ by connectedness. Then $H_2(p)=0
 
 The gap is constant in entropy units. Its magnitude relative to the area term is $G\log 2/(\pi R^2)$. Section~IV~C of Ref.~\cite{qib} discusses possible field-dependent quantum corrections to the mass function itself. Equation~\eqref{eq:failure} tests the function displayed in \eqref{eq:qpi}. Small curvature does not exclude a finite entropy correction of the same order. The general fixed-sector question is also left open.
 
+\clearpage
+\subsection{Classical limit at fixed geometry}
+
+In this subsection we restore $\hbar$ and keep $c=1$. We take $\hbar\to0^+$ at fixed $G$, $M$, $V_0$ and $p=1/2$. The matter action has zero metric variation by \eqref{eq:stress}, so we can use the same Schwarzschild solution throughout. Equations~\eqref{eq:adm} and \eqref{eq:area} give $M_{\mathrm{ADM}}=M$ and $A\equiv A(\mu)=4\pi R^2=16\pi G^2 M^2$.
+
+The reduced state on the light sheet retains the eigenvalues $1/2,1/2$. Its mixing entropy $\ln 2$ is independent of $\hbar$ by \eqref{eq:entropy}. Hence
+\begin{equation}
+ S_{\mathrm{gen}}[L(\mu)]=\frac{A}{4G\hbar}+\ln 2,\qquad
+ 4G\hbar S_{\mathrm{gen}}[L(\mu)]=A+4G\hbar\ln 2
+ \xrightarrow{\hbar\to0^+} A .
+ \label{eq:classical-area}
+\end{equation}
+The first variation of the mixing entropy vanishes. Restoring $\hbar$ replaces $1/(4G)$ by $1/(4G\hbar)$ in both \eqref{eq:theta} and \eqref{eq:var}, leaving $\Theta_+=0$ and $\Theta_-=-2/R$ unchanged. The exterior generalized entropy difference in \eqref{eq:slicegap} becomes $[A(\nu)-A]/(4G\hbar)\ge0$. Thus we can use the same cut $\mu$ and light sheet $L(\mu)$ throughout the limit.
+
+Let $m_{\mathrm{Q}}(\hbar)$ denote the proposed lower bound on the mass in Eq.~(4.11) of Ref.~\cite{qib}. By \eqref{eq:classical-area},
+\begin{equation}
+ m_{\mathrm{Q}}(\hbar)^2
+ =\frac{\hbar S_{\mathrm{gen}}[L(\mu)]}{4\pi G}
+ =\frac{A}{16\pi G^2}+\frac{\hbar\ln 2}{4\pi G}
+ =M_{\mathrm{ADM}}^2+\frac{\hbar\ln 2}{4\pi G} .
+ \label{eq:classical-square}
+\end{equation}
+In entropy units the gap in \eqref{eq:negative} remains $4\pi G M_{\mathrm{ADM}}^2/\hbar-S_{\mathrm{gen}}[L(\mu)]=-\ln 2$. The mixing entropy contributes $\hbar\ln 2/(4\pi G)$ to the squared mass bound. Factoring the difference of squares and expanding at $\hbar=0$ for fixed $M>0$ gives
+\begin{equation}
+ m_{\mathrm{Q}}(\hbar)-M_{\mathrm{ADM}}
+ =\frac{\hbar\ln 2}{4\pi G\,\bigl(m_{\mathrm{Q}}(\hbar)+M_{\mathrm{ADM}}\bigr)}
+ =\frac{\hbar\ln 2}{8\pi GM}+O(\hbar^2) .
+ \label{eq:classical-gap}
+\end{equation}
+By \eqref{eq:classical-gap}, $M_{\mathrm{ADM}}<m_{\mathrm{Q}}(\hbar)$ for every $\hbar>0$, yet the mass gap vanishes linearly in $\hbar$. Taking the limit of the strict inequality alone gives only $M_{\mathrm{ADM}}\le\lim_{\hbar\to0^+}m_{\mathrm{Q}}(\hbar)$. The Schwarzschild relation $R=2GM$ gives
+\begin{equation}
+ \lim_{\hbar\to0^+}m_{\mathrm{Q}}(\hbar)
+ =\sqrt{\frac{A}{16\pi G^2}}
+ =\frac{R}{2G}=M=M_{\mathrm{ADM}} .
+ \label{eq:classical-limit}
+\end{equation}
+Thus the classical Penrose inequality $M_{\mathrm{ADM}}\ge\sqrt{A/(16\pi G^2)}$ holds with equality in this example. Equations~\eqref{eq:classical-area} and \eqref{eq:classical-limit} realize the classical limits of the area and the mass bound discussed in Sec.~VIII, Eqs.~(8.1)–(8.2) of Ref.~\cite{qib}. For either fixed vacuum sector, the mixing entropy vanishes and \eqref{eq:classical-square} gives $m_{\mathrm{Q}}(\hbar)=M_{\mathrm{ADM}}$ for every $\hbar>0$.
+
 \subsection{Further observations}
 
 For a finite set of labels in the same construction, the diagonal calculation in \eqref{eq:entropy} gives $H(p)=-\sum_jp_j\log p_j$, hence a gap of $-H(p)$. Apply $\log x\le x-1$ at $x=1/(Np_j)$ for each $p_j>0$, multiply by $p_j$ and sum. This gives $H(p)\le\log N$, with equality for uniform weights. This extension concerns only this static family. The Lean theorem uses two equally weighted labels.
 
 The label entropy is constant across nonempty restrictions, so it leaves entropy changes in the generalized second law and quantum focusing unchanged~\cite{qfc,wall}. With a single-label reference state the mixture has weight outside the reference support, giving infinite relative entropy. A full-support reference still requires a choice of absolute entropy normalization~\cite{casini}. These interpretations and the finite-label extension are separate from the formal results below.
 
+\clearpage
 \section{Correspondence with the Lean proof}
 
 In \texttt{QuantumPenroseFormalization.lean}, the namespace is \texttt{QuantumPenrose}. The theorem \texttt{strict\_quantum\_penrose\_counterexample} assumes $G>0$, $M>0$ and $0<V_0<2$. The first table lists every field of \texttt{StrictQuantumPenroseCounterexample} in declaration order. Some namespaces are omitted, and $V_0$ denotes the parameter $v_0$.
@@ -372,6 +411,7 @@ Spherical weight & \eqref{eq:area} & \texttt{stereoAreaWeight\_integral} \\
 \end{tabular*}
 \end{center}
 
+\clearpage
 \subsection{Causality, variations and area comparison}
 
 \begin{center}
